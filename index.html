@@ -243,6 +243,52 @@ textarea.inp{min-height:84px;resize:vertical}
 .menu-usuario button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:none;padding:10px 12px;border-radius:8px;cursor:pointer;text-align:left}
 .menu-usuario button:hover{background:var(--line2)}
 .rodape-marca{font-size:12px;color:var(--ink3);text-align:center;margin-top:28px}
+
+/* ---- Etapa 1: ficha ampliada, duplicados, unir, importação ---- */
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg .dom{min-width:64px;text-align:center}
+.rotina{display:grid;grid-template-columns:46px repeat(7,1fr);gap:4px;margin-top:6px}
+.cab-r{font-size:11px;font-weight:600;color:var(--ink3);text-align:center;align-self:center}
+.cab-r.lado-r{text-align:left}
+.cel{min-height:38px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:12px;font-weight:700;color:#fff;cursor:pointer;padding:0}
+.cel:disabled{cursor:default}
+.cel.e{background:var(--pri);border-color:var(--pri)}
+.cel.t{background:var(--sec);border-color:var(--sec)}
+.cel.et{background:linear-gradient(135deg,var(--pri) 50%,var(--sec) 50%);border-color:var(--pri)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.horarios{display:grid;gap:8px;margin-top:10px}
+.hor{display:grid;grid-template-columns:1fr auto 1fr;gap:4px 8px;align-items:center;font-size:13px}
+.hor>span:first-child{grid-column:1/-1;font-weight:600;color:var(--ink2)}
+@media(min-width:720px){.hor{grid-template-columns:160px 130px auto 130px}.hor>span:first-child{grid-column:auto}}
+.hor .inp{min-height:40px;padding:8px}
+.mapa{height:220px;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:var(--line2);position:relative}
+.mapa-vazio{height:100%;display:grid;place-items:center;text-align:center;padding:16px;font-size:13px;color:var(--ink3)}
+.mapa-rod{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+.pino{background:none;border:0}
+.contato-extra{grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px}
+.contato-extra .ligado{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.aviso-dup{display:flex;gap:10px;align-items:flex-start;background:#fff8e6;border-color:#f1d48a;color:#6b4e00}
+.aviso-info{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--pri) 6%,#fff);border-color:color-mix(in srgb,var(--pri) 20%,#fff);color:var(--ink)}
+.escolha{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.escolha input{width:18px;height:18px;margin-top:2px;accent-color:var(--pri)}
+.escolha.sel{border-color:var(--pri);box-shadow:0 0 0 2px color-mix(in srgb,var(--pri) 25%,transparent)}
+.comp{display:grid;gap:0}
+.comp-l{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.comp-l:last-child{border-bottom:0}
+.comp-c{color:var(--ink3);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.passo{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.passo>span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--line2);color:var(--ink3)}
+.passo>span .ic{width:16px;height:16px}
+.passo small{font-size:11px;color:var(--ink3);line-height:1.2}
+.passo.ok>span{background:var(--ok);color:#fff}
+.passo.at>span{background:var(--pri);color:#fff}
+.passo.at small{color:var(--ink);font-weight:600}
+.pessoa{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);background:#fbfbfd}
+.pessoa .chip{justify-self:start}
+.dados{display:grid;grid-template-columns:110px 1fr;gap:2px 10px;font-size:13px}
+.dados span:nth-child(odd){color:var(--ink3)}
 </style>
 </head>
 <body>
@@ -282,6 +328,12 @@ const ICONES = {
   baixo: '<path d="m6 9 6 6 6-6"/>',
   sair: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
   chave: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M15 8l2 2"/>',
+  pin: '<path d="M12 21s-6.5-5.8-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  unir: '<circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><path d="M7 10v2a5 5 0 0 0 10 0v-2M12 17v4"/>',
+  alerta: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.2v.1"/>',
+  ok: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  importar: '<path d="M12 15V3M7 10l5 5 5-5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+  link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
   whats: '<path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2 2.4 4.2 4.6 4.6l1.1-1.1 2 1-.3 1.3c-3.7.5-8.2-4-7.7-7.7l1.3-.3 1 2z"/>'
 };
 const ic = (n, cls) => '<svg class="ic ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONES[n] || '') + '</svg>';
@@ -315,7 +367,7 @@ const PERFIS = {
   CHECKIN: ['Check-in', 'Só faz check-in em eventos']
 };
 const STATUS_ED = { PLANEJAMENTO: 'Planejamento', INSCRICOES: 'Inscrições abertas', MONTAGEM: 'Montagem das equipes', EM_ANDAMENTO: 'Em andamento', ENCERRADA: 'Encerrada' };
-const NOMES_LISTAS = { EQUIPE: 'Equipes', CIRCULO: 'Círculos', FUNCAO: 'Funções', AREA_PASTORAL: 'Áreas pastorais', LOCAL: 'Locais', DOM: 'Dons', SEXO: 'Sexo', ESTADO_CIVIL: 'Estado civil', TIPO_CONTATO: 'Tipos de contato', FORMA_PAGAMENTO: 'Formas de pagamento' };
+const NOMES_LISTAS = { EQUIPE: 'Equipes', CIRCULO: 'Círculos', FUNCAO: 'Funções', AREA_PASTORAL: 'Áreas pastorais', LOCAL: 'Locais', DOM: 'Dons', SEXO: 'Sexo', ESTADO_CIVIL: 'Estado civil', TIPO_CONTATO: 'Tipos de contato', FORMA_PAGAMENTO: 'Formas de pagamento', PARENTESCO: 'Parentesco', IGREJA: 'Igrejas e capelas', NIVEL_ESTUDO: 'Nível de estudo' };
 const MODULOS = { ENC: ['Encontro', 'Inscrição, gestão, equipes, Painel do Tempo e avaliações'], COM: ['Comunidade', 'Presença em missões e festas'], EVT: ['Eventos', 'Ingressos, doações, check-in e placar'], FIN: ['Finanças', 'Lançamentos, quermesse e loja'], SAU: ['Saúde', 'Fichas de saúde do encontro'] };
 
 /* ---------- comunicação com o motor ---------- */
@@ -490,12 +542,13 @@ window.addEventListener('hashchange', () => { if (APP.usuario && !APP.usuario.tr
 function rotear() {
   const partes = location.hash.replace(/^#\/?/, '').split('/');
   const r = partes[0] || 'painel';
-  $$('.nav a, .nav-baixo a').forEach(a => a.classList.toggle('ativo', a.dataset.r === (r === 'jovem' ? 'jovens' : r)));
+  $$('.nav a, .nav-baixo a').forEach(a => a.classList.toggle('ativo', a.dataset.r === (r === 'jovem' || r === 'unir' ? 'jovens' : r)));
   window.scrollTo(0, 0);
   const v = $('#vista'); if (!v) return;
   if (r === 'painel' && pode('painel.ler')) return vistaPainel(v);
   if (r === 'jovens' && pode('jovens.ler')) return vistaJovens(v);
   if (r === 'jovem' && pode('jovens.ler')) return vistaFicha(v, decodeURIComponent(partes[1] || 'novo'));
+  if (r === 'unir' && pode('jovens.unir')) return vistaUnir(v, decodeURIComponent(partes[1] || ''), decodeURIComponent(partes[2] || ''));
   if (r === 'edicoes' && pode('edicoes.ler')) return vistaEdicoes(v);
   if (r === 'config') return vistaConfig(v, partes[1] || '');
   const primeiro = itensMenu()[0];
@@ -547,7 +600,7 @@ function barras(obj, ordenarChave, manterOrdem) {
 /* =====================================================================
    JOVENS · LISTA
    ===================================================================== */
-const FILTRO = { texto: '', area: '', ano: '', status: 'ATIVO' };
+const FILTRO = { texto: '', area: '', ano: '', status: 'ATIVO', dup: false };
 
 async function vistaJovens(v) {
   v.innerHTML =
@@ -560,7 +613,9 @@ async function vistaJovens(v) {
       '<select class="inp" id="fArea">' + opcoes('AREA_PASTORAL', FILTRO.area, 'Todas as áreas') + '</select>' +
       '<select class="inp" id="fAno"><option value="">Todos os anos</option></select>' +
       '<select class="inp" id="fStatus"><option value="ATIVO">Ativos</option><option value="INATIVO">Inativos</option><option value="">Todos</option></select>' +
-    '</div><div class="card" id="listaJ"><div class="carregando-bloco"><div class="girando escuro"></div></div></div>';
+    '</div>' +
+    '<div class="dons" style="margin-bottom:14px"><button type="button" class="dom' + (FILTRO.dup ? '' : ' on') + '" data-dup="0">Todos</button><button type="button" class="dom' + (FILTRO.dup ? ' on' : '') + '" data-dup="1">Possíveis duplicados <span id="nDup"></span></button></div>' +
+    '<div id="caixaDup"></div><div class="card" id="listaJ"><div class="carregando-bloco"><div class="girando escuro"></div></div></div>';
   $('#fStatus').value = FILTRO.status;
   try { APP.jovens = await api('jovensListar'); } catch (e) { return falha($('#listaJ'), e); }
   const anos = Array.from(new Set(APP.jovens.map(j => j.ANO_ENCONTRISTA).filter(Boolean))).sort().reverse();
@@ -572,23 +627,73 @@ async function vistaJovens(v) {
   $('#fTexto').addEventListener('input', atualizar);
   ['#fArea', '#fAno', '#fStatus'].forEach(s => $(s).addEventListener('change', atualizar));
   $('#bExportar').addEventListener('click', exportarCSV);
+  $$('[data-dup]', v).forEach(b => b.addEventListener('click', () => {
+    FILTRO.dup = b.dataset.dup === '1';
+    $$('[data-dup]', v).forEach(x => x.classList.toggle('on', x === b));
+    desenharDuplicados(); desenharLista();
+  }));
   desenharLista();
+  api('jovensDuplicados').then(p => { APP.duplicados = p; const n = $('#nDup'); if (n) n.textContent = '(' + p.length + ')'; desenharDuplicados(); desenharLista(); }).catch(() => {});
+}
+
+function desenharDuplicados() {
+  const box = $('#caixaDup'); if (!box) return;
+  if (!FILTRO.dup) { box.innerHTML = ''; return; }
+  const p = APP.duplicados;
+  if (!p) { box.innerHTML = '<div class="carregando-bloco"><div class="girando escuro"></div></div>'; return; }
+  if (!p.length) { box.innerHTML = '<div class="card card-pad vazio" style="margin-bottom:14px">Nenhum possível duplicado encontrado.</div>'; return; }
+  const unir = pode('jovens.unir');
+  box.innerHTML = '<div class="pilha" style="gap:12px;margin-bottom:14px">' + p.slice(0, 50).map((x, i) =>
+    '<div class="card card-pad aviso-dup" style="flex-direction:column;align-items:stretch;gap:10px"><div style="display:flex;gap:8px;align-items:center;font-weight:600">' + ic('alerta') + 'Podem ser a mesma pessoa</div>' +
+    '<div style="font-size:14px;line-height:1.6"><a href="#/jovem/' + encodeURIComponent(x.a.ID_JOVEM) + '"><b>' + esc(x.a.NOME_COMPLETO) + '</b></a> · ' + esc(x.a.ID_JOVEM) + '<br><a href="#/jovem/' + encodeURIComponent(x.b.ID_JOVEM) + '"><b>' + esc(x.b.NOME_COMPLETO) + '</b></a> · ' + esc(x.b.ID_JOVEM) + '</div>' +
+    '<div><span class="chip">' + esc(x.motivo) + '</span></div>' +
+    (unir ? '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-escuro" href="#/unir/' + encodeURIComponent(x.a.ID_JOVEM) + '/' + encodeURIComponent(x.b.ID_JOVEM) + '">' + ic('unir') + 'Comparar e unir</a><button class="btn btn-sec" data-nao="' + i + '">Não são a mesma pessoa</button></div>' : '') +
+    '</div>').join('') + '</div>';
+  $$('[data-nao]', box).forEach(b => b.addEventListener('click', async () => {
+    const x = p[+b.dataset.nao];
+    try { await api('jovensDistintos', { a: x.a.ID_JOVEM, b: x.b.ID_JOVEM }); APP.duplicados = p.filter(y => y !== x); const n = $('#nDup'); if (n) n.textContent = '(' + APP.duplicados.length + ')'; desenharDuplicados(); desenharLista(); toast('Marcado: são pessoas diferentes.'); }
+    catch (e) { toast(e.message, true); }
+  }));
+}
+
+/* ---------- busca tolerante a erros (o mesmo comparador do motor) ---------- */
+const PARTICULAS = ['de', 'da', 'do', 'dos', 'das', 'e', 'd'];
+function nmTok(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(t => t && PARTICULAS.indexOf(t) < 0); }
+function fon(t) { return t.replace(/ph/g, 'f').replace(/th/g, 't').replace(/y/g, 'i').replace(/w/g, 'v').replace(/k/g, 'c').replace(/qu/g, 'c').replace(/c(?=[ei])/g, 's').replace(/z/g, 's').replace(/([^cln])h/g, '$1').replace(/^h/, '').replace(/(.)\1+/g, '$1'); }
+function lev(a, b) { const m = a.length, n = b.length; if (!m) return n; if (!n) return m; let p = []; for (let j = 0; j <= n; j++) p[j] = j; for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+function tokParecido(a, b) {
+  if (a === b || (b.indexOf(a) === 0 && a.length >= 3)) return true;
+  const fa = fon(a), fb = fon(b);
+  if (fa === fb || (fb.indexOf(fa) === 0 && fa.length >= 3)) return true;
+  return Math.min(fa.length, fb.length) >= 4 && lev(fa, fb.slice(0, fa.length + 1)) <= 1;
+}
+/** Cada palavra digitada precisa aparecer (parecida) no nome. Aceita Mateus = Matheus, Sousa = Souza. */
+function nomeBate(busca, nome) {
+  const b = nmTok(busca), n = nmTok(nome);
+  if (!b.length) return true;
+  return b.every(t => n.some(u => tokParecido(t, u)));
+}
+function buscarJovens(texto, lista) {
+  const t = semAcento(texto).trim(), tNum = String(texto || '').replace(/\D/g, '');
+  return lista.filter(j => {
+    if (!t) return true;
+    const alvo = semAcento([j.NOME_COMPLETO, j.APELIDO, j.BAIRRO, j.EMAIL].join(' '));
+    return alvo.indexOf(t) >= 0 || nomeBate(texto, j.NOME_COMPLETO + ' ' + (j.APELIDO || '')) || (tNum.length >= 4 && String(j.TELEFONE).indexOf(tNum) >= 0);
+  }).sort((a, b) => semAcento(a.NOME_COMPLETO).localeCompare(semAcento(b.NOME_COMPLETO)));
 }
 
 function jovensFiltrados() {
-  const t = semAcento(FILTRO.texto).trim();
-  const tNum = FILTRO.texto.replace(/\D/g, '');
-  return (APP.jovens || []).filter(j => {
+  const nosDup = {};
+  if (FILTRO.dup && APP.duplicados) APP.duplicados.forEach(x => { nosDup[x.a.ID_JOVEM] = 1; nosDup[x.b.ID_JOVEM] = 1; });
+  return buscarJovens(FILTRO.texto, (APP.jovens || []).filter(j => {
+    if (j.STATUS === 'UNIDO') return false;
+    if (FILTRO.dup && !nosDup[j.ID_JOVEM]) return false;
     if (FILTRO.status && (j.STATUS || 'ATIVO') !== FILTRO.status) return false;
     if (FILTRO.area && j.AREA_PASTORAL !== FILTRO.area) return false;
     if (FILTRO.ano === '-' && j.ANO_ENCONTRISTA) return false;
     if (FILTRO.ano && FILTRO.ano !== '-' && j.ANO_ENCONTRISTA !== FILTRO.ano) return false;
-    if (t) {
-      const alvo = semAcento([j.NOME_COMPLETO, j.APELIDO, j.BAIRRO, j.EMAIL].join(' '));
-      if (alvo.indexOf(t) < 0 && !(tNum.length >= 4 && String(j.TELEFONE).indexOf(tNum) >= 0)) return false;
-    }
     return true;
-  }).sort((a, b) => semAcento(a.NOME_COMPLETO).localeCompare(semAcento(b.NOME_COMPLETO)));
+  }));
 }
 
 function desenharLista() {
@@ -638,23 +743,37 @@ function exportarCSV() {
    ===================================================================== */
 async function vistaFicha(v, id) {
   const novo = id === 'novo';
-  const editar = pode('jovens.editar');
+  let editar = pode('jovens.editar');
   if (novo && !editar) { location.hash = '#/jovens'; return; }
   carregando(v);
   let d = { jovem: { STATUS: 'ATIVO' }, contatos: [], historico: [] };
   if (!novo) { try { d = await api('jovemObter', { id: id }); } catch (e) { return falha(v, e); } }
+  if (!APP.edicoes) { try { APP.edicoes = await api('edicoesListar'); } catch (e) { APP.edicoes = []; } }
   const j = d.jovem;
+  const unido = j.STATUS === 'UNIDO';
+  if (unido) editar = false;
   const dis = editar ? '' : ' disabled';
   const dons = String(j.DONS || '').split(';').map(s => s.trim()).filter(Boolean);
+  const nomeEnc = APP.cfg.NOME_ENCONTRO || 'EJC';
   const anoAtual = new Date().getFullYear();
-  let anos = ''; for (let a = anoAtual; a >= anoAtual - 25; a--) anos += '<option' + (String(a) === String(j.ANO_ENCONTRISTA) ? ' selected' : '') + '>' + a + '</option>';
+  let anos = ''; for (let a = anoAtual; a >= anoAtual - 30; a--) anos += '<option' + (String(a) === String(j.ANO_ENCONTRISTA) ? ' selected' : '') + '>' + a + '</option>';
   const campo = (nome, rot, cls, extra) => '<div class="campo ' + (cls || '') + '"><label for="j_' + nome + '">' + rot + '</label><input class="inp" id="j_' + nome + '" data-c="' + nome + '" value="' + esc(j[nome]) + '"' + (extra || '') + dis + '></div>';
   const sel = (nome, rot, lista, cls) => '<div class="campo ' + (cls || '') + '"><label for="j_' + nome + '">' + rot + '</label><select class="inp" id="j_' + nome + '" data-c="' + nome + '"' + dis + '>' + opcoes(lista, j[nome]) + '</select></div>';
+  const texto = (nome, rot, ph) => '<div class="campo"><label for="j_' + nome + '">' + rot + '</label><textarea class="inp" id="j_' + nome + '" data-c="' + nome + '" placeholder="' + esc(ph || '') + '"' + dis + '>' + esc(j[nome]) + '</textarea></div>';
+  const seg = (nome, rot, ops, cls) => '<div class="campo ' + (cls || 'c4') + '"><span class="rotulo">' + rot + '</span><div class="seg" data-seg="' + nome + '">' +
+    (ops || ['Sim', 'Não']).map(o => '<button type="button" class="dom' + (j[nome] === o ? ' on' : '') + '"' + dis + '>' + esc(o) + '</button>').join('') + '</div></div>';
+  const listaParentesco = (APP.listas.PARENTESCO || []).length ? 'PARENTESCO' : 'TIPO_CONTATO';
+  // edição em que fez o encontro
+  const eds = (APP.edicoes || []).filter(e => e.STATUS === 'ENCERRADA' || e.ID_EDICAO === j.EDICAO_ENCONTRISTA);
+  const modoEnc = j.EDICAO_ENCONTRISTA ? 'AQUI' : (j.ANO_ENCONTRISTA || j.EJC_ONDE_FEZ) ? 'FORA' : '';
+  const rot = lerJson(j.ROTINA), disp = lerJson(j.DISPONIBILIDADE_MISSOES);
+  const menor = (() => { const i = idade(j.DATA_NASC); return i !== null && i < 18; })();
 
   v.innerHTML =
     '<div class="cab"><div><a class="btn btn-fantasma" href="#/jovens" style="margin:-8px 0 6px -12px">' + ic('voltar') + 'Jovens</a><h1>' + (novo ? 'Novo jovem' : esc(j.NOME_COMPLETO)) + '</h1>' + (novo ? '<p>Preencha o que souber; dá para completar depois.</p>' : '<p>' + esc(j.ID_JOVEM) + (j.CRIADO_EM ? ' · cadastrado em ' + dataBR(j.CRIADO_EM) : '') + '</p>') + '</div>' +
-      (!novo && editar ? '<div class="acoes"><button class="btn ' + (j.STATUS === 'INATIVO' ? 'btn-sec' : 'btn-perigo') + '" id="bStatus">' + (j.STATUS === 'INATIVO' ? 'Reativar' : 'Marcar como inativo') + '</button></div>' : '') +
+      (!novo && editar ? '<div class="acoes">' + (pode('jovens.unir') ? '<button class="btn btn-sec" id="bUnir">' + ic('unir') + 'Unir com outro cadastro</button>' : '') + '<button class="btn ' + (j.STATUS === 'INATIVO' ? 'btn-sec' : 'btn-perigo') + '" id="bStatus">' + (j.STATUS === 'INATIVO' ? 'Reativar' : 'Marcar como inativo') + '</button></div>' : '') +
     '</div>' +
+    (unido ? '<div class="card card-pad aviso-dup" style="margin-bottom:16px">' + ic('unir') + '<span>Este cadastro foi unido a outro e ficou só para consulta. <a href="#/jovem/' + encodeURIComponent(d.unidoA || j.ID_PRINCIPAL) + '"><b>Abrir o cadastro principal</b></a></span></div>' : '') +
     '<form id="fFicha" class="pilha" novalidate>' +
       '<div class="card card-pad"><h2>Dados pessoais</h2><div class="ficha-topo" style="margin-bottom:16px"><div class="foto-g" id="fotoG">' + esc(iniciais(j.NOME_COMPLETO || '?')) + '</div>' +
         (editar ? '<div class="foto-acoes"><button type="button" class="btn btn-sec" id="bFoto">' + ic('camera') + (j.TEM_FOTO ? 'Trocar foto' : 'Adicionar foto') + '</button><span class="ajuda" style="font-size:12px;color:var(--ink3)">Foto quadrada, ajustável.' + (novo ? ' Salve o cadastro antes.' : '') + '</span><input type="file" id="arqFoto" accept="image/*" class="oculto"></div>' : '') +
@@ -671,27 +790,59 @@ async function vistaFicha(v, id) {
       '<div class="card card-pad"><h2>Endereço</h2><div class="grade">' +
         '<div class="campo c3"><label for="j_CEP">CEP</label><input class="inp" id="j_CEP" data-c="CEP" inputmode="numeric" maxlength="9" value="' + esc(j.CEP) + '"' + dis + '><span class="ajuda" id="cepTxt">Preenche o endereço sozinho</span></div>' +
         campo('ENDERECO', 'Rua', 'c6') + campo('NUMERO', 'Número', 'c3') + campo('BAIRRO', 'Bairro', 'c5') + campo('CIDADE', 'Cidade', 'c5') + campo('UF', 'UF', 'c2', ' maxlength="2"') +
+        campo('PONTO_REFERENCIA', 'Ponto de referência', '', ' placeholder="Ex.: perto da praça, casa de muro azul"') +
+        '<div class="campo"><span class="rotulo">Localização da casa</span><div class="mapa" id="mapa"><div class="mapa-vazio">' + ic('pin') + '<span>' + (j.LOCALIZACAO ? 'Carregando o mapa...' : 'Sem localização marcada') + '</span></div></div>' +
+          '<div class="mapa-rod"><span class="ajuda" id="locTxt">' + esc(j.LOCALIZACAO_CONFIRMADA || (j.LOCALIZACAO ? j.LOCALIZACAO : '')) + '</span><span style="display:flex;gap:8px;flex-wrap:wrap">' +
+          (editar ? '<button type="button" class="btn btn-sec" id="bMarcar">' + ic('pin') + (j.LOCALIZACAO ? 'Mudar no mapa' : 'Marcar no mapa') + '</button>' : '') +
+          '<a class="btn btn-sec' + (j.LOCALIZACAO ? '' : ' oculto') + '" id="bVerMapa" target="_blank" rel="noopener" href="' + (j.LOCALIZACAO ? 'https://www.google.com/maps?q=' + encodeURIComponent(j.LOCALIZACAO) : '#') + '">' + ic('pin') + 'Ver no mapa</a></span></div>' +
+          '<input type="hidden" data-c="LOCALIZACAO" id="j_LOCALIZACAO" value="' + esc(j.LOCALIZACAO) + '"><input type="hidden" data-c="LOCALIZACAO_CONFIRMADA" id="j_LOCALIZACAO_CONFIRMADA" value="' + esc(j.LOCALIZACAO_CONFIRMADA) + '"></div>' +
       '</div></div>' +
 
       '<div class="card card-pad"><h2>Vida na Igreja</h2><div class="grade">' +
-        campo('PAROQUIA_ORIGEM', 'Paróquia que frequenta', 'c6') + sel('AREA_PASTORAL', 'Área pastoral', 'AREA_PASTORAL', 'c6') +
-        '<div class="campo c4"><label for="j_BATIZADO">Batizado(a)</label><select class="inp" id="j_BATIZADO" data-c="BATIZADO"' + dis + '><option value=""></option><option' + (j.BATIZADO === 'Sim' ? ' selected' : '') + '>Sim</option><option' + (j.BATIZADO === 'Não' ? ' selected' : '') + '>Não</option></select></div>' +
-        '<div class="campo c4"><label for="j_ANO_ENCONTRISTA">Ano em que fez o ' + esc(APP.cfg.NOME_ENCONTRO || 'encontro') + '</label><select class="inp" id="j_ANO_ENCONTRISTA" data-c="ANO_ENCONTRISTA"' + dis + '><option value="">Ainda não fez</option>' + anos + '</select></div>' +
-        sel('CIRCULO_ENCONTRISTA', 'Círculo', 'CIRCULO', 'c4') +
+        sel('IGREJA_FREQUENTA', 'Igreja onde mais vai à missa', 'IGREJA', 'c6') + campo('PAROQUIA_ORIGEM', 'Paróquia que frequenta', 'c6') +
+        sel('AREA_PASTORAL', 'Área pastoral', 'AREA_PASTORAL', 'c6') + campo('PASTORAL', 'Pastoral, movimento ou grupo', 'c6', ' placeholder="Ex.: coral, catequese"') +
+        seg('BATIZADO', 'Batizado(a)') + seg('EUCARISTIA', '1ª Eucaristia') + seg('CRISMA', 'Crisma') +
+        seg('PAIS_PASTORAL', 'Os pais participam de pastoral', null, 'c6') + seg('PAIS_ECC', 'Os pais fizeram o ECC', null, 'c6') +
       '</div></div>' +
 
-      '<div class="card card-pad"><h2>Estudo, trabalho e disponibilidade</h2><div class="grade">' +
-        '<div class="campo c6"><label for="j_ESTUDO_TRABALHO">Estuda ou trabalha? Dias e turnos</label><textarea class="inp" id="j_ESTUDO_TRABALHO" data-c="ESTUDO_TRABALHO" placeholder="Ex.: faculdade à noite de segunda a sexta; trabalha sábado pela manhã"' + dis + '>' + esc(j.ESTUDO_TRABALHO) + '</textarea></div>' +
-        '<div class="campo c6"><label for="j_DISPONIBILIDADE">Disponibilidade para missões e encontros</label><textarea class="inp" id="j_DISPONIBILIDADE" data-c="DISPONIBILIDADE" placeholder="Ex.: livre nas noites de terça e quinta e nos fins de semana"' + dis + '>' + esc(j.DISPONIBILIDADE) + '</textarea></div>' +
-        '<div class="campo"><span class="rotulo">Dons e habilidades</span><div class="dons" id="dons">' + itensLista('DOM').map(i => '<button type="button" class="dom' + (dons.indexOf(i.VALOR) >= 0 ? ' on' : '') + '"' + dis + '>' + esc(i.VALOR) + '</button>').join('') +
-          dons.filter(x => !itensLista('DOM').some(i => i.VALOR === x)).map(x => '<button type="button" class="dom on"' + dis + '>' + esc(x) + '</button>').join('') + '</div></div>' +
+      '<div class="card card-pad"><h2>Estudo e trabalho</h2><div class="grade">' +
+        seg('ESTUDA', 'Estuda?', null, 'c6') + seg('TRABALHA', 'Trabalha?', null, 'c6') +
+        sel('NIVEL_ESTUDO', 'Nível', 'NIVEL_ESTUDO', 'c4') + campo('INSTITUICAO', 'Onde estuda', 'c8', ' placeholder="Escola, faculdade ou curso"') +
+        campo('ONDE_TRABALHA', 'Onde trabalha e o que faz') +
+        '<div class="campo"><span class="rotulo">Rotina da semana</span><div class="rotina" id="rotina"></div>' +
+          '<div class="leg"><span><i style="background:var(--pri)"></i>E = estuda</span><span><i style="background:var(--sec)"></i>T = trabalha</span><span><i class="ambos"></i>E+T = os dois</span></div>' +
+          (editar ? '<span class="ajuda">Toque num quadradinho para marcar: estuda, trabalha, os dois ou livre.</span>' : '') + '<div id="horarios" class="horarios"></div></div>' +
+        texto('ESTUDO_TRABALHO', 'Observações sobre estudo e trabalho', 'Algo que a grade não mostra') +
       '</div></div>' +
 
-      '<div class="card card-pad"><h2>Família e contatos de emergência</h2><div class="pilha" id="contatos" style="gap:10px"></div>' +
+      '<div class="card card-pad"><h2>Disponibilidade para missões</h2><div class="grade">' +
+        '<div class="campo"><span class="rotulo">Noites livres na semana</span><div class="dons" id="dNoites">' + ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'].map(x => '<button type="button" class="dom' + ((disp.noites || []).indexOf(x) >= 0 ? ' on' : '') + '"' + dis + '>' + x + '</button>').join('') + '</div></div>' +
+        '<div class="campo c6"><span class="rotulo">Fins de semana: dias</span><div class="dons" id="dFdsDias">' + ['Sábado', 'Domingo'].map(x => '<button type="button" class="dom' + ((disp.fdsDias || []).indexOf(x) >= 0 ? ' on' : '') + '"' + dis + '>' + x + '</button>').join('') + '</div></div>' +
+        '<div class="campo c6"><span class="rotulo">Fins de semana: turnos</span><div class="dons" id="dFdsTurnos">' + TURNOS.map(x => '<button type="button" class="dom' + ((disp.fdsTurnos || []).indexOf(x) >= 0 ? ' on' : '') + '"' + dis + '>' + x + '</button>').join('') + '</div></div>' +
+        '<div class="campo c6"><label for="dFreq">Com que frequência nos fins de semana</label><select class="inp" id="dFreq"' + dis + '><option value=""></option>' + ['Todos os fins de semana', 'A maioria', 'Alguns por mês'].map(x => '<option' + (disp.fdsFreq === x ? ' selected' : '') + '>' + x + '</option>').join('') + '</select></div>' +
+        texto('DISPONIBILIDADE', 'Observações sobre disponibilidade', 'Ex.: plantão no trabalho a cada 15 dias') +
+      '</div></div>' +
+
+      '<div class="card card-pad"><h2>Dons e habilidades</h2><div class="dons" id="dons">' + itensLista('DOM').map(i => '<button type="button" class="dom' + (dons.indexOf(i.VALOR) >= 0 ? ' on' : '') + '"' + dis + '>' + esc(i.VALOR) + '</button>').join('') +
+        dons.filter(x => !itensLista('DOM').some(i => i.VALOR === x)).map(x => '<button type="button" class="dom on"' + dis + '>' + esc(x) + '</button>').join('') + '</div></div>' +
+
+      '<div class="card card-pad"><h2>Caminhada no ' + esc(nomeEnc) + '</h2><div class="grade">' +
+        '<div class="campo c6"><label for="encModo">Fez o encontro</label><select class="inp" id="encModo"' + dis + '><option value="">Ainda não fez</option>' +
+          eds.map(e => '<option value="ED:' + esc(e.ID_EDICAO) + '"' + (j.EDICAO_ENCONTRISTA === e.ID_EDICAO ? ' selected' : '') + '>' + esc(e.NUMERO) + 'º ' + esc(nomeEnc) + (e.ANO ? ' (' + esc(e.ANO) + ')' : '') + ' · nesta paróquia</option>').join('') +
+          '<option value="FORA"' + (modoEnc === 'FORA' ? ' selected' : '') + '>Em outra paróquia ou antes da plataforma</option></select></div>' +
+        sel('CIRCULO_ENCONTRISTA', 'Círculo', 'CIRCULO', 'c6') +
+        '<div class="campo c4" id="wAno"><label for="j_ANO_ENCONTRISTA">Ano</label><select class="inp" id="j_ANO_ENCONTRISTA"' + dis + '><option value=""></option>' + anos + '</select></div>' +
+        '<div class="campo c8" id="wOnde"><label for="j_EJC_ONDE_FEZ">Paróquia ou cidade onde fez</label><input class="inp" id="j_EJC_ONDE_FEZ" value="' + esc(j.EJC_ONDE_FEZ) + '" placeholder="Deixe vazio se foi nesta paróquia"' + dis + '></div>' +
+        campo('EQUIPES_ANTERIORES', 'Equipes em que já trabalhou (antes da plataforma)', 'c8', ' placeholder="Ex.: Cozinha, Bandinha"') + campo('QTD_EJCS_TRABALHADOS', 'Quantos encontros trabalhou', 'c4', ' inputmode="numeric"') +
+        campo('FORMACAO_SAUDE', 'Formação na área de saúde', '', ' placeholder="Ex.: enfermagem, técnico de enfermagem"') +
+      '</div></div>' +
+
+      '<div class="card card-pad"><h2>Família e contatos</h2><div class="pilha" id="contatos" style="gap:10px"></div>' +
         (editar ? '<button type="button" class="btn btn-sec" id="bAddContato" style="margin-top:12px">' + ic('mais') + 'Adicionar contato</button>' : '') + '</div>' +
 
       '<div class="card card-pad"><h2>Observações</h2><textarea class="inp" id="j_OBS" data-c="OBS"' + dis + '>' + esc(j.OBS) + '</textarea>' +
-        '<label class="check" style="margin-top:14px"><input type="checkbox" id="consent"' + (j.CONSENTIMENTO_EM ? ' checked' : '') + dis + '><span>O jovem (ou responsável, se menor de idade) autorizou a paróquia a guardar estes dados para a pastoral.' + (j.CONSENTIMENTO_EM ? ' <small style="color:var(--ink3)">Registrado em ' + dataBR(j.CONSENTIMENTO_EM) + '.</small>' : '') + '</span></label></div>' +
+        '<label class="check" style="margin-top:14px"><input type="checkbox" id="consent"' + (j.CONSENTIMENTO_EM ? ' checked' : '') + dis + '><span>O jovem (ou responsável, se menor de idade) autorizou a paróquia a guardar estes dados para a pastoral.' + (j.CONSENTIMENTO_EM ? ' <small style="color:var(--ink3)">Registrado em ' + dataBR(j.CONSENTIMENTO_EM) + '.</small>' : '') + '</span></label>' +
+        '<label class="check' + (menor || j.AUTORIZACAO_RESPONSAVEL_EM ? '' : ' oculto') + '" id="wAutResp" style="margin-top:10px"><input type="checkbox" id="autResp"' + (j.AUTORIZACAO_RESPONSAVEL_EM ? ' checked' : '') + dis + '><span>Menor de idade: o responsável autorizou a participação.' + (j.AUTORIZACAO_RESPONSAVEL_EM ? ' <small style="color:var(--ink3)">Registrado em ' + dataBR(j.AUTORIZACAO_RESPONSAVEL_EM) + '.</small>' : '') + '</span></label></div>' +
 
       (!novo ? '<div class="card card-pad"><h2>Histórico</h2>' + (d.historico.length ? '<ul class="linha-tempo">' + d.historico.map(h => '<li><span class="pt"></span><span>' + esc(h.texto) + '<small>' + esc(/^\d{4}-\d{2}-\d{2}/.test(h.data) ? dataBR(h.data) : h.data) + '</small></span></li>').join('') + '</ul>' : '<div class="vazio">Sem registros.</div>') +
         '<p style="font-size:13px;color:var(--ink3);margin:10px 0 0">Equipes, missões, festas e eventos aparecem aqui quando esses módulos estiverem ativos.</p></div>' : '') +
@@ -702,20 +853,71 @@ async function vistaFicha(v, id) {
   // foto atual
   if (j.TEM_FOTO) carregarFoto(j.ID_JOVEM, img => { const f = $('#fotoG'); if (f) f.innerHTML = '<img src="' + img + '" alt="">'; });
   // idade
-  const mostrarIdade = () => { const i = idade($('#j_DATA_NASC').value); $('#idadeTxt').textContent = i !== null ? i + ' anos' : ''; };
+  const mostrarIdade = () => { const i = idade($('#j_DATA_NASC').value); $('#idadeTxt').textContent = i !== null ? i + ' anos' : ''; if (i !== null && i < 18) $('#wAutResp').classList.remove('oculto'); };
   $('#j_DATA_NASC').addEventListener('change', mostrarIdade); mostrarIdade();
+  // Sim / Não
+  $$('.seg', v).forEach(s => s.addEventListener('click', e => { const b = e.target.closest('.dom'); if (!b || b.disabled) return; const on = b.classList.contains('on'); $$('.dom', s).forEach(x => x.classList.remove('on')); if (!on) b.classList.add('on'); }));
+  // rotina (grade dias x turnos)
+  const grade = gradeDeRotina(rot);
+  const desenharRotina = () => {
+    $('#rotina').innerHTML = '<span></span>' + DIAS.map(dd => '<span class="cab-r">' + dd + '</span>').join('') +
+      TURNOS.map(t => '<span class="cab-r lado-r">' + t + '</span>' + DIAS.map(dd => { const x = grade[dd + '|' + t] || ''; return '<button type="button" class="cel ' + (x === 'E' ? 'e' : x === 'T' ? 't' : x === 'ET' ? 'et' : '') + '" data-k="' + dd + '|' + t + '" aria-label="' + dd + ' ' + t + ': ' + ({ E: 'estuda', T: 'trabalha', ET: 'estuda e trabalha' }[x] || 'livre') + '"' + dis + '>' + (x === 'ET' ? 'E+T' : x) + '</button>'; }).join('')).join('');
+    const usados = { E: {}, T: {} };
+    Object.keys(grade).forEach(k => { const t = k.split('|')[1]; if (grade[k].indexOf('E') >= 0) usados.E[t] = 1; if (grade[k].indexOf('T') >= 0) usados.T[t] = 1; });
+    const hb = $('#horarios'); const antes = {};
+    $$('input[data-h]', hb).forEach(i => antes[i.dataset.h] = i.value);
+    const linhas = [];
+    [['E', 'estudo', 'Estudo'], ['T', 'trabalho', 'Trabalho']].forEach(p => TURNOS.forEach(t => {
+      if (!usados[p[0]][t]) return;
+      const h = ((rot[p[1]] || {}).horarios || {})[t] || HPAD[t];
+      const k1 = p[1] + '|' + t + '|0', k2 = p[1] + '|' + t + '|1';
+      linhas.push('<div class="hor"><span>' + p[2] + ' · ' + t + '</span><input type="time" class="inp" data-h="' + k1 + '" value="' + esc(antes[k1] || h[0]) + '"' + dis + '><span>às</span><input type="time" class="inp" data-h="' + k2 + '" value="' + esc(antes[k2] || h[1]) + '"' + dis + '></div>');
+    }));
+    hb.innerHTML = linhas.join('');
+  };
+  desenharRotina();
+  $('#rotina').addEventListener('click', e => {
+    const b = e.target.closest('.cel'); if (!b || b.disabled) return;
+    const ordem = ['', 'E', 'T', 'ET'];
+    grade[b.dataset.k] = ordem[(ordem.indexOf(grade[b.dataset.k] || '') + 1) % 4];
+    if (!grade[b.dataset.k]) delete grade[b.dataset.k];
+    desenharRotina();
+  });
+  // caminhada no encontro
+  const ajustaEnc = () => { const m = $('#encModo').value; $('#wAno').classList.toggle('oculto', m !== 'FORA'); $('#wOnde').classList.toggle('oculto', m !== 'FORA'); };
+  $('#encModo').addEventListener('change', ajustaEnc); ajustaEnc();
+  // mapa
+  if (j.LOCALIZACAO) mostrarMapa(j.LOCALIZACAO, false);
   // contatos
   const boxC = $('#contatos');
   const addContato = c => {
     c = c || {};
     const el = document.createElement('div');
-    el.className = 'contato-l'; el.dataset.id = c.ID_CONTATO || '';
-    el.innerHTML = '<div class="campo"><label>Tipo</label><select class="inp" data-k="TIPO"' + dis + '>' + opcoes('TIPO_CONTATO', c.TIPO || 'Mãe', false) + '</select></div>' +
+    el.className = 'contato-l'; el.dataset.id = c.ID_CONTATO || ''; el.dataset.ligado = c.ID_JOVEM_LIGADO || '';
+    el.innerHTML = '<div class="campo"><label>Parentesco</label><select class="inp" data-k="TIPO"' + dis + '>' + opcoes(listaParentesco, c.TIPO || 'Mãe', false) + '</select></div>' +
       '<div class="campo"><label>Nome</label><input class="inp" data-k="NOME" value="' + esc(c.NOME) + '"' + dis + '></div>' +
       '<div class="campo"><label>Telefone</label><input class="inp" data-k="TELEFONE" inputmode="tel" value="' + esc(fone(c.TELEFONE)) + '"' + dis + '></div>' +
       '<div class="campo"><label>Detalhe</label><input class="inp" data-k="DETALHE" placeholder="Ex.: idade, onde estuda" value="' + esc(c.DETALHE) + '"' + dis + '></div>' +
-      (editar ? '<button type="button" class="btn btn-fantasma btn-ic" aria-label="Remover contato">' + ic('lixo') + '</button>' : '');
-    if (editar) el.querySelector('button').addEventListener('click', () => el.remove());
+      (editar ? '<button type="button" class="btn btn-fantasma btn-ic" data-rem aria-label="Remover contato">' + ic('lixo') + '</button>' : '<span></span>') +
+      '<div class="contato-extra"><label class="check"><input type="checkbox" data-k="EMERGENCIA"' + (ehSim(c.EMERGENCIA) ? ' checked' : '') + dis + '><span>Contato de emergência</span></label><span class="ligado"></span></div>';
+    const desenharLigado = () => {
+      const box = el.querySelector('.ligado'); const lig = el.dataset.ligado;
+      if (lig) box.innerHTML = '<a class="chip escuro" href="#/jovem/' + encodeURIComponent(lig) + '">' + ic('link') + 'Também é jovem cadastrado · ' + esc(lig) + '</a>' + (editar ? ' <button type="button" class="btn btn-fantasma" data-deslig style="min-height:32px;padding:4px 8px">Desligar</button>' : '');
+      else box.innerHTML = editar && el.querySelector('[data-k=TIPO]').value === 'Irmão(ã)' ? '<button type="button" class="btn btn-fantasma" data-ligar style="min-height:32px;padding:4px 8px">' + ic('link') + 'Procurar o cadastro deste irmão</button>' : '';
+    };
+    desenharLigado();
+    if (editar) {
+      el.querySelector('[data-rem]').addEventListener('click', () => el.remove());
+      el.querySelector('[data-k=TIPO]').addEventListener('change', desenharLigado);
+      el.addEventListener('click', async e => {
+        if (e.target.closest('[data-deslig]')) { el.dataset.ligado = ''; desenharLigado(); }
+        if (e.target.closest('[data-ligar]')) {
+          const nome = el.querySelector('[data-k=NOME]').value;
+          const achado = await escolherJovem('Qual é o cadastro deste irmão?', nome, j.ID_JOVEM);
+          if (achado) { el.dataset.ligado = achado.ID_JOVEM; desenharLigado(); }
+        }
+      });
+    }
     boxC.appendChild(el);
   };
   d.contatos.forEach(addContato);
@@ -723,8 +925,8 @@ async function vistaFicha(v, id) {
   if (!editar) return;
 
   $('#bAddContato').addEventListener('click', () => addContato());
-  // dons
-  $('#dons').addEventListener('click', e => { const b = e.target.closest('.dom'); if (b) b.classList.toggle('on'); });
+  // chips (dons e disponibilidade)
+  ['#dons', '#dNoites', '#dFdsDias', '#dFdsTurnos'].forEach(s => $(s).addEventListener('click', e => { const b = e.target.closest('.dom'); if (b) b.classList.toggle('on'); }));
   // telefone com máscara
   $('#fFicha').addEventListener('blur', e => { if (e.target.matches('#j_TELEFONE,[data-k=TELEFONE]')) e.target.value = fone(e.target.value); }, true);
   // CEP
@@ -741,9 +943,16 @@ async function vistaFicha(v, id) {
       $('#cepTxt').textContent = 'Endereço encontrado'; $('#j_NUMERO').focus();
     } catch (err) { $('#cepTxt').textContent = 'Não consegui buscar o CEP'; }
   });
+  // mapa: marcar
+  $('#bMarcar').addEventListener('click', () => mostrarMapa($('#j_LOCALIZACAO').value || APP.cfg.MAPA_CENTRO || '', true));
   // foto
   $('#bFoto').addEventListener('click', () => { if (novo) { toast('Salve o cadastro antes de adicionar a foto.', true); return; } $('#arqFoto').click(); });
   $('#arqFoto').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) modalCortarFoto(f, j.ID_JOVEM); });
+  // unir
+  if ($('#bUnir')) $('#bUnir').addEventListener('click', async () => {
+    const outro = await escolherJovem('Unir com qual cadastro?', j.NOME_COMPLETO, j.ID_JOVEM);
+    if (outro) location.hash = '#/unir/' + encodeURIComponent(j.ID_JOVEM) + '/' + encodeURIComponent(outro.ID_JOVEM);
+  });
   // status
   if ($('#bStatus')) $('#bStatus').addEventListener('click', async () => {
     const novoStatus = j.STATUS === 'INATIVO' ? 'ATIVO' : 'INATIVO';
@@ -756,12 +965,114 @@ async function vistaFicha(v, id) {
     e.preventDefault();
     const dados = { ID_JOVEM: j.ID_JOVEM || '' };
     $$('[data-c]', v).forEach(el => dados[el.dataset.c] = el.value);
+    $$('.seg', v).forEach(s => { const b = $('.dom.on', s); dados[s.dataset.seg] = b ? b.textContent : ''; });
     dados.DONS = $$('#dons .dom.on').map(b => b.textContent).join('; ');
     dados.STATUS = j.STATUS || 'ATIVO';
     dados.CONSENTIMENTO_EM = $('#consent').checked ? (j.CONSENTIMENTO_EM || hoje()) : '';
+    dados.AUTORIZACAO_RESPONSAVEL_EM = $('#autResp').checked ? (j.AUTORIZACAO_RESPONSAVEL_EM || hoje()) : '';
+    // rotina
+    const r = {};
+    Object.keys(grade).forEach(k => {
+      const p = k.split('|');
+      ['E', 'T'].forEach(x => { if (grade[k].indexOf(x) < 0) return; const nm = x === 'E' ? 'estudo' : 'trabalho'; r[nm] = r[nm] || { turnos: {}, horarios: {} }; (r[nm].turnos[p[0]] = r[nm].turnos[p[0]] || []).push(p[1]); });
+    });
+    $$('#horarios input[data-h]').forEach(i => { const p = i.dataset.h.split('|'); if (r[p[0]]) { r[p[0]].horarios[p[1]] = r[p[0]].horarios[p[1]] || ['', '']; r[p[0]].horarios[p[1]][+p[2]] = i.value; } });
+    dados.ROTINA = Object.keys(r).length ? JSON.stringify(r) : '';
+    // disponibilidade (mantém o que veio da inscrição e não aparece aqui)
+    const dp = Object.assign({}, disp);
+    dp.noites = $$('#dNoites .dom.on').map(b => b.textContent);
+    dp.fdsDias = $$('#dFdsDias .dom.on').map(b => b.textContent);
+    dp.fdsTurnos = $$('#dFdsTurnos .dom.on').map(b => b.textContent);
+    dp.fdsFreq = $('#dFreq').value;
+    Object.keys(dp).forEach(k => { if (!dp[k] || (Array.isArray(dp[k]) && !dp[k].length)) delete dp[k]; });
+    dados.DISPONIBILIDADE_MISSOES = Object.keys(dp).length ? JSON.stringify(dp) : '';
+    // encontro
+    const modo = $('#encModo').value;
+    if (modo.indexOf('ED:') === 0) {
+      const ed = (APP.edicoes || []).find(x => x.ID_EDICAO === modo.slice(3));
+      dados.EDICAO_ENCONTRISTA = modo.slice(3); dados.ANO_ENCONTRISTA = ed && ed.ANO ? ed.ANO : (j.ANO_ENCONTRISTA || ''); dados.EJC_ONDE_FEZ = '';
+    } else if (modo === 'FORA') {
+      dados.EDICAO_ENCONTRISTA = ''; dados.ANO_ENCONTRISTA = $('#j_ANO_ENCONTRISTA').value; dados.EJC_ONDE_FEZ = $('#j_EJC_ONDE_FEZ').value;
+    } else { dados.EDICAO_ENCONTRISTA = ''; dados.ANO_ENCONTRISTA = ''; dados.EJC_ONDE_FEZ = ''; }
     if (dados.NOME_COMPLETO.trim().length < 3) { toast('Informe o nome completo.', true); $('#j_NOME_COMPLETO').focus(); return; }
-    const contatos = $$('.contato-l', boxC).map(el => { const c = { ID_CONTATO: el.dataset.id }; $$('[data-k]', el).forEach(i => c[i.dataset.k] = i.value); return c; });
+    const contatos = $$('.contato-l', boxC).map(el => {
+      const c = { ID_CONTATO: el.dataset.id, ID_JOVEM_LIGADO: el.dataset.ligado || '' };
+      $$('[data-k]', el).forEach(i => c[i.dataset.k] = i.type === 'checkbox' ? i.checked : i.value);
+      return c;
+    });
     await salvarJovem(dados, contatos, false);
+  });
+}
+
+const DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+const TURNOS = ['Manhã', 'Tarde', 'Noite'];
+const HPAD = { 'Manhã': ['07:00', '12:00'], 'Tarde': ['13:00', '17:30'], 'Noite': ['19:00', '22:00'] };
+function lerJson(s) { try { const o = JSON.parse(s || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+function ehSim(v) { return v === true || String(v).toUpperCase() === 'TRUE'; }
+function gradeDeRotina(rot) {
+  const g = {};
+  [['estudo', 'E'], ['trabalho', 'T']].forEach(p => {
+    const t = (rot[p[0]] || {}).turnos || {};
+    Object.keys(t).forEach(dia => (t[dia] || []).forEach(tu => { const k = dia + '|' + tu; g[k] = (g[k] || '') + p[1]; }));
+  });
+  return g;
+}
+
+/* ---------- mapa da casa (Leaflet + OpenStreetMap, carregado só quando precisa) ---------- */
+let leafletPronto = null;
+function carregarLeaflet() {
+  if (leafletPronto) return leafletPronto;
+  leafletPronto = new Promise((ok, erro) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+    const s = document.createElement('script'); s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; s.onload = ok; s.onerror = () => { leafletPronto = null; erro(new Error('Não consegui carregar o mapa.')); };
+    document.head.appendChild(s);
+  });
+  return leafletPronto;
+}
+async function mostrarMapa(coord, editavel) {
+  const box = $('#mapa'); if (!box) return;
+  try { await carregarLeaflet(); } catch (e) { box.innerHTML = '<div class="mapa-vazio">' + esc(e.message) + '</div>'; return; }
+  const m = String(coord || '').match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
+  const temPonto = !!$('#j_LOCALIZACAO').value;
+  const centro = m ? [+m[1], +m[2]] : [-14.2, -51.9];
+  box.innerHTML = '';
+  if (box._mapa) { box._mapa.remove(); box._mapa = null; }
+  const mapa = L.map(box, { zoomControl: true, attributionControl: true }).setView(centro, m ? 17 : 4);
+  box._mapa = mapa;
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapa);
+  const icone = L.divIcon({ className: 'pino', html: '<svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 22s-7-6.2-7-11.5A7 7 0 0 1 19 10.5C19 15.8 12 22 12 22z" fill="#b3261e" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="10.5" r="2.6" fill="#fff"/></svg>', iconSize: [34, 34], iconAnchor: [17, 32] });
+  let pino = null;
+  const marcar = ll => {
+    const t = ll.lat.toFixed(6) + ', ' + ll.lng.toFixed(6);
+    $('#j_LOCALIZACAO').value = t;
+    $('#j_LOCALIZACAO_CONFIRMADA').value = 'Marcado pela coordenação em ' + dataBR(hoje());
+    $('#locTxt').textContent = 'Nova localização: ' + t + '. Salve para guardar.';
+    const ver = $('#bVerMapa'); ver.classList.remove('oculto'); ver.href = 'https://www.google.com/maps?q=' + encodeURIComponent(t);
+  };
+  if (temPonto || (m && !editavel)) pino = L.marker(centro, { icon: icone, draggable: editavel }).addTo(mapa);
+  if (editavel) {
+    $('#locTxt').textContent = 'Toque no telhado da casa (ou arraste o pino) para marcar.';
+    mapa.on('click', e => { if (pino) pino.setLatLng(e.latlng); else pino = L.marker(e.latlng, { icon: icone, draggable: true }).addTo(mapa).on('dragend', ev => marcar(ev.target.getLatLng())); marcar(e.latlng); });
+    if (pino) pino.on('dragend', ev => marcar(ev.target.getLatLng()));
+  }
+  setTimeout(() => mapa.invalidateSize(), 50);
+}
+
+/* ---------- escolher um jovem (para unir ou ligar irmão) ---------- */
+async function escolherJovem(titulo, nomeInicial, excluir) {
+  if (!APP.jovens) { try { APP.jovens = await api('jovensListar'); } catch (e) { toast(e.message, true); return null; } }
+  return new Promise(res => {
+    const m = abrirModal(titulo, '<div class="busca" style="margin-bottom:10px">' + ic('busca') + '<input class="inp" id="eBusca" placeholder="Digite o nome" value="' + esc(nomeInicial || '') + '"></div><div class="lista-j" id="eLista" style="max-height:50vh;overflow:auto"></div>',
+      '<button class="btn btn-sec" data-fechar>Cancelar</button>');
+    m._resolver = res;
+    const desenhar = () => {
+      const t = $('#eBusca', m).value;
+      const lista = buscarJovens(t, APP.jovens.filter(x => x.ID_JOVEM !== excluir && x.STATUS !== 'UNIDO')).slice(0, 30);
+      $('#eLista', m).innerHTML = lista.length ? lista.map(x => '<button type="button" class="item-j" data-id="' + esc(x.ID_JOVEM) + '" style="border:0;background:none;width:100%;text-align:left;cursor:pointer"><span class="foto-p">' + esc(iniciais(x.NOME_COMPLETO)) + '</span><span class="info"><b>' + esc(x.NOME_COMPLETO) + '</b><span>' + esc([x.ID_JOVEM, x.DATA_NASC ? dataBR(x.DATA_NASC) : '', x.ANO_ENCONTRISTA ? (APP.cfg.NOME_ENCONTRO || 'EJC') + ' ' + x.ANO_ENCONTRISTA : ''].filter(Boolean).join(' · ')) + '</span></span></button>').join('') : '<div class="vazio">Ninguém encontrado.</div>';
+    };
+    $('#eBusca', m).addEventListener('input', desenhar);
+    $('#eLista', m).addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; const x = APP.jovens.find(y => y.ID_JOVEM === b.dataset.id); m._resolver = null; m.remove(); res(x); });
+    desenhar();
   });
 }
 
@@ -771,10 +1082,15 @@ async function salvarJovem(dados, contatos, confirmarDuplicado) {
     const r = await api('jovemSalvar', { jovem: dados, contatos: contatos, confirmarDuplicado: confirmarDuplicado });
     if (r.duplicado) {
       b.disabled = false; b.textContent = 'Salvar';
-      const ex = r.existente;
-      const ok = await confirmar('Já existe um cadastro parecido', esc(ex.NOME_COMPLETO) + (ex.DATA_NASC ? ', nascido(a) em ' + dataBR(ex.DATA_NASC) : '') + ' (' + esc(ex.ID_JOVEM) + '). É outra pessoa com o mesmo nome?', 'Sim, cadastrar mesmo assim', 'Abrir o existente');
-      if (ok) return salvarJovem(dados, contatos, true);
-      if (ok === false) location.hash = '#/jovem/' + encodeURIComponent(ex.ID_JOVEM);
+      const lista = r.existentes || [r.existente];
+      const escolha = await new Promise(res => {
+        const m = abrirModal('Parece que já está cadastrado', '<p style="margin:0 0 12px;color:var(--ink2)">Confira se não é a mesma pessoa:</p><div class="pilha" style="gap:8px">' +
+          lista.map(x => '<a class="card card-pad" style="text-decoration:none;display:block" href="#/jovem/' + encodeURIComponent(x.ID_JOVEM) + '" data-fechar><b>' + esc(x.NOME_COMPLETO) + '</b><br><span style="font-size:13px;color:var(--ink2)">' + esc([x.ID_JOVEM, x.DATA_NASC ? 'nasc. ' + dataBR(x.DATA_NASC) : '', x.ANO_ENCONTRISTA ? (APP.cfg.NOME_ENCONTRO || 'EJC') + ' ' + x.ANO_ENCONTRISTA : ''].filter(Boolean).join(' · ')) + '</span><br><span class="chip" style="margin-top:6px">' + esc(x.motivo || '') + '</span></a>').join('') + '</div>',
+          '<button class="btn btn-sec" data-fechar>Voltar</button><button class="btn btn-pri" id="cOutra">É outra pessoa, cadastrar</button>');
+        m._resolver = res;
+        $('#cOutra', m).addEventListener('click', () => { m._resolver = null; m.remove(); res(true); });
+      });
+      if (escolha) return salvarJovem(dados, contatos, true);
       return;
     }
     toast(dados.ID_JOVEM ? 'Alterações salvas.' : 'Jovem cadastrado.');
@@ -823,6 +1139,142 @@ function modalCortarFoto(arquivo, idJovem) {
 }
 
 /* =====================================================================
+   UNIR CADASTROS
+   ===================================================================== */
+const NOMES_CAMPOS = { NOME_COMPLETO: 'Nome', APELIDO: 'Apelido', DATA_NASC: 'Nascimento', SEXO: 'Sexo', TELEFONE: 'WhatsApp', EMAIL: 'E-mail', INSTAGRAM: 'Instagram', CEP: 'CEP', ENDERECO: 'Rua', NUMERO: 'Número', BAIRRO: 'Bairro', CIDADE: 'Cidade', UF: 'UF',
+  PAROQUIA_ORIGEM: 'Paróquia', AREA_PASTORAL: 'Área pastoral', FOTO_ID: 'Foto', BATIZADO: 'Batizado', ESTADO_CIVIL: 'Estado civil', ESTUDO_TRABALHO: 'Obs. estudo e trabalho', DISPONIBILIDADE: 'Obs. disponibilidade', DONS: 'Dons',
+  ANO_ENCONTRISTA: 'Ano do encontro', CIRCULO_ENCONTRISTA: 'Círculo', OBS: 'Observações', CONSENTIMENTO_EM: 'Consentimento', PONTO_REFERENCIA: 'Ponto de referência', LOCALIZACAO: 'Localização', LOCALIZACAO_CONFIRMADA: 'Localização confirmada',
+  IGREJA_FREQUENTA: 'Igreja', PASTORAL: 'Pastoral', EUCARISTIA: '1ª Eucaristia', CRISMA: 'Crisma', PAIS_PASTORAL: 'Pais na pastoral', PAIS_ECC: 'Pais no ECC', ESTUDA: 'Estuda', NIVEL_ESTUDO: 'Nível', INSTITUICAO: 'Onde estuda', TRABALHA: 'Trabalha',
+  ONDE_TRABALHA: 'Onde trabalha', ROTINA: 'Rotina da semana', DISPONIBILIDADE_MISSOES: 'Disponibilidade', FORMACAO_SAUDE: 'Formação em saúde', EJC_ONDE_FEZ: 'Onde fez o encontro', EDICAO_ENCONTRISTA: 'Edição do encontro',
+  EQUIPES_ANTERIORES: 'Equipes anteriores', QTD_EJCS_TRABALHADOS: 'Encontros trabalhados', AUTORIZACAO_RESPONSAVEL_EM: 'Autorização do responsável' };
+function valorCurto(c, v) {
+  if (!v) return '—';
+  if (c === 'ROTINA' || c === 'DISPONIBILIDADE_MISSOES') return 'preenchida';
+  if (/^\d{4}-\d{2}-\d{2}/.test(v)) return dataBR(v);
+  if (c === 'TELEFONE') return fone(v);
+  return String(v).length > 60 ? String(v).slice(0, 57) + '...' : v;
+}
+async function vistaUnir(v, a, b) {
+  if (!pode('jovens.unir')) { location.hash = '#/jovens'; return; }
+  carregando(v);
+  let p;
+  try { p = await api('jovensUnirPrevia', { principal: a, outro: b }); } catch (e) { return falha(v, e); }
+  const card = (x, principal) => '<label class="card card-pad escolha' + (principal ? ' sel' : '') + '"><input type="radio" name="principal" value="' + esc(x.ID_JOVEM) + '"' + (principal ? ' checked' : '') + '><span><b>' + esc(x.NOME_COMPLETO) + '</b> · ' + esc(x.ID_JOVEM) + '<br><span class="ajuda">' + (principal ? 'Fica como principal' : 'Completa o que faltar no principal') + (x.CRIADO_EM ? ' · cadastrado em ' + dataBR(x.CRIADO_EM) : '') + '</span></span></label>';
+  const res = { COMPLETA: ['completa com o outro', 'var(--ok)'], IGUAIS: ['iguais', 'var(--ink3)'], PRINCIPAL: ['fica o do principal', 'var(--ink2)'] };
+  v.innerHTML = '<div class="cab"><div><a class="btn btn-fantasma" href="#/jovens" style="margin:-8px 0 6px -12px">' + ic('voltar') + 'Jovens</a><h1>Unir cadastros</h1><p>Escolha qual cadastro fica. O outro completa o que faltar.</p></div></div>' +
+    '<div class="pilha">' + card(p.principal, true) + card(p.outro, false) +
+    '<div class="card card-pad"><h2>Como fica</h2><div class="comp">' + p.campos.map(x =>
+      '<div class="comp-l"><span class="comp-c">' + esc(NOMES_CAMPOS[x.campo] || x.campo) + '</span><span><b>' + esc(valorCurto(x.campo, x.principal)) + '</b><br><span class="ajuda">outro: ' + esc(valorCurto(x.campo, x.outro)) + '</span><br><span style="font-weight:600;color:' + res[x.res][1] + '">' + res[x.res][0] + '</span></span></div>').join('') +
+      '<div class="comp-l"><span class="comp-c">Contatos</span><span><b>' + p.contatosPrincipal + '</b><br><span class="ajuda">outro: ' + p.contatosOutro + '</span><br><span style="font-weight:600;color:var(--ok)">' + (p.contatosOutro ? 'os ' + p.contatosOutro + ' passam para o principal' : 'nada a mover') + '</span></span></div></div></div>' +
+    '<div class="card card-pad aviso-info">' + ic('ok') + '<span>Nada é apagado. O outro cadastro fica com a situação UNIDO e aponta para o principal. Tudo vai para o registro de alterações.</span></div>' +
+    '<div class="barra-salvar"><a class="btn btn-sec" href="#/jovens">Cancelar</a><button class="btn btn-pri" id="bUnirOk">Unir cadastros</button></div></div>';
+  $$('input[name=principal]', v).forEach(r => r.addEventListener('change', () => { if (r.value !== a) location.hash = '#/unir/' + encodeURIComponent(b) + '/' + encodeURIComponent(a); }));
+  $('#bUnirOk').addEventListener('click', async () => {
+    const bt = $('#bUnirOk'); bt.disabled = true; bt.textContent = 'Unindo...';
+    try { const r = await api('jovensUnir', { principal: a, outro: b }); APP.jovens = null; APP.duplicados = null; toast('Cadastros unidos.'); location.hash = '#/jovem/' + encodeURIComponent(r.id); }
+    catch (e) { toast(e.message, true); bt.disabled = false; bt.textContent = 'Unir cadastros'; }
+  });
+}
+
+/* =====================================================================
+   IMPORTAÇÃO DOS SISTEMAS ANTIGOS (só administrador)
+   ===================================================================== */
+async function cfgImportacao(box) {
+  carregando(box);
+  let s;
+  try { s = await api('importarStatus'); } catch (e) { return falha(box, e); }
+  const r = s.resumo;
+  const passo = (n, t, st) => '<div class="passo ' + st + '"><span>' + (st === 'ok' ? ic('ok') : n) + '</span><small>' + t + '</small></div>';
+  const ligados = Object.keys(s.links || {}).length;
+  const etapa = s.concluidoEm ? 4 : r && r.duvidas === 0 && r.registros ? 4 : r && r.registros ? 3 : ligados && s.base && s.base.num ? 2 : 1;
+  box.innerHTML = '<div class="pilha">' +
+    '<div class="card card-pad"><p style="margin:0 0 14px;color:var(--ink2)">Junta os jovens das planilhas antigas num cadastro só. As planilhas antigas não são alteradas, e pode repetir a importação quantas vezes quiser sem duplicar ninguém.</p>' +
+      '<div class="passos">' + passo(1, 'Ligar planilhas', etapa > 1 ? 'ok' : 'at') + passo(2, 'Ler', etapa > 2 ? 'ok' : etapa === 2 ? 'at' : '') + passo(3, 'Conferir', etapa > 3 ? 'ok' : etapa === 3 ? 'at' : '') + passo(4, 'Concluir', s.concluidoEm ? 'ok' : etapa === 4 ? 'at' : '') + '</div></div>' +
+
+    '<div class="card card-pad"><h2>1. Ligar as planilhas antigas</h2><p class="ajuda" style="margin:0 0 12px">Compartilhe cada planilha antiga (como leitor) com a conta Google da paróquia e cole o link aqui.</p><div class="pilha" style="gap:12px">' +
+      Object.keys(s.sistemas).sort().map(k => '<div class="campo"><label for="lk' + k + '">' + esc(s.sistemas[k].nome) + ' (' + k + ')</label><div style="display:flex;gap:8px"><input class="inp" id="lk' + k + '" placeholder="https://docs.google.com/spreadsheets/d/..." value="' + esc((s.links || {})[k] || '') + '"><button type="button" class="btn btn-sec" data-ligar="' + k + '">Ligar</button></div><span class="ajuda" id="st' + k + '">' + ((s.links || {})[k] ? 'Ligada.' : 'Não ligada.') + '</span></div>').join('') +
+      '<div class="grade"><div class="campo c6"><label for="bNum">Último encontro encerrado: número</label><input class="inp" id="bNum" inputmode="numeric" placeholder="26" value="' + esc((s.base || {}).num || '') + '"></div><div class="campo c6"><label for="bAno">Ano em que ele aconteceu</label><input class="inp" id="bAno" inputmode="numeric" placeholder="2025" value="' + esc((s.base || {}).ano || '') + '"></div>' +
+      '<span class="ajuda">Com isso o sistema sabe o ano de cada edição antiga (uma por ano, contando para trás). Corrija em Edições se algum ano foi diferente.</span></div>' +
+    '</div></div>' +
+
+    '<div class="card card-pad"><h2>2. Ler e agrupar</h2>' +
+      (r ? '<div class="kpis" style="margin-bottom:12px">' + kpi('Registros lidos', r.registros, origensTxt(r.porOrigem)) + kpi('Pessoas encontradas', r.pessoas, 'depois de juntar os repetidos') + kpi('Unidas sozinhas', r.unidas, 'registros da mesma pessoa') + kpi('Para conferir', r.duvidas, r.duvidas ? 'veja abaixo' : 'nenhuma dúvida') + '</div>' : '') +
+      (s.lidoEm ? '<p class="ajuda" style="margin:0 0 10px">Última leitura: ' + dataHoraBR(s.lidoEm) + '</p>' : '') +
+      '<button type="button" class="btn ' + (etapa === 2 ? 'btn-pri' : 'btn-sec') + '" id="bLer">' + ic('importar') + (s.lidoEm ? 'Ler de novo' : 'Ler as planilhas') + '</button></div>' +
+
+    '<div class="card card-pad" id="cxDuv"><h2>3. Conferir as dúvidas</h2><div id="duv"><p class="ajuda" style="margin:0">' + (r ? (r.duvidas ? 'Carregando...' : 'Nenhuma dúvida para conferir.') : 'Leia as planilhas primeiro.') + '</p></div></div>' +
+
+    '<div class="card card-pad"><h2>4. Concluir</h2>' +
+      (s.concluidoEm ? '<p class="ajuda" style="margin:0 0 10px">Concluída em ' + dataHoraBR(s.concluidoEm) + '. Rodar de novo só completa o que estiver vazio.</p>' : '') +
+      '<button type="button" class="btn btn-pri" id="bConcluir"' + (r && r.registros && !r.duvidas ? '' : ' disabled') + '>Concluir importação</button>' +
+      '<p class="ajuda" id="conclTxt" style="margin:10px 0 0">' + (r && r.duvidas ? 'Libera quando as ' + r.duvidas + ' dúvidas forem conferidas. Dá para parar e voltar depois.' : '') + '</p>' +
+      (s.fotosPendentes ? '<div style="margin-top:12px"><button type="button" class="btn btn-sec" id="bFotos">' + ic('camera') + 'Copiar fotos (' + s.fotosPendentes + ')</button></div>' : '') +
+    '</div></div>';
+
+  $$('[data-ligar]', box).forEach(bt => bt.addEventListener('click', async () => {
+    const k = bt.dataset.ligar; bt.disabled = true; $('#st' + k).textContent = 'Conferindo...';
+    try {
+      const dados = { sistema: k, link: $('#lk' + k).value.trim() };
+      if ($('#bNum').value && $('#bAno').value) dados.base = { num: $('#bNum').value, ano: $('#bAno').value };
+      const x = await api('importarLigar', dados);
+      $('#st' + k).textContent = x.ligado ? 'Ligada: ' + x.nome + ' · ' + Object.keys(x.abas).filter(a => x.abas[a] !== null).map(a => a + ' (' + x.abas[a] + ' linhas)').join(', ') : 'Desligada.';
+    } catch (e) { $('#st' + k).textContent = e.message; }
+    bt.disabled = false;
+  }));
+  $('#bLer').addEventListener('click', async () => {
+    const bt = $('#bLer'); bt.disabled = true; bt.textContent = 'Lendo... pode levar um minuto';
+    try {
+      if ($('#bNum').value && $('#bAno').value) await api('importarLigar', { base: { num: $('#bNum').value, ano: $('#bAno').value } });
+      await api('importarLer'); toast('Planilhas lidas.'); cfgImportacao(box);
+    } catch (e) { toast(e.message, true); bt.disabled = false; bt.textContent = 'Ler as planilhas'; }
+  });
+  $('#bConcluir').addEventListener('click', async () => {
+    if (!(await confirmar('Concluir a importação?', 'Os jovens novos entram no cadastro, e os que já existem só têm os campos vazios completados.', 'Concluir'))) return;
+    const bt = $('#bConcluir'); bt.disabled = true; bt.textContent = 'Concluindo...';
+    try {
+      const x = await api('importarConcluir');
+      APP.jovens = null; APP.edicoes = null;
+      abrirModal('Importação concluída', '<div class="pilha" style="gap:6px;font-size:15px"><span><b>' + x.novos + '</b> jovens novos</span><span><b>' + x.completados + '</b> cadastros completados</span><span><b>' + x.contatos + '</b> contatos</span><span><b>' + x.edicoes + '</b> edições antigas criadas</span><span class="ajuda">' + x.conflitos + ' valores diferentes entre os sistemas: ficou o mais recente, e o outro está no registro de alterações.</span></div>', '<button class="btn btn-pri" data-fechar>Ok</button>');
+      cfgImportacao(box);
+    } catch (e) { toast(e.message, true); bt.disabled = false; bt.textContent = 'Concluir importação'; }
+  });
+  if ($('#bFotos')) $('#bFotos').addEventListener('click', async () => {
+    const bt = $('#bFotos'); bt.disabled = true;
+    try {
+      let x;
+      do { bt.textContent = 'Copiando fotos...'; x = await api('importarFotos'); bt.textContent = 'Faltam ' + x.pendentes; } while (x.pendentes > 0 && x.copiadas > 0);
+      toast('Fotos copiadas.' + (x.falhas ? ' ' + x.falhas + ' não puderam ser abertas.' : '')); cfgImportacao(box);
+    } catch (e) { toast(e.message, true); bt.disabled = false; }
+  });
+  if (r && r.duvidas) carregarDuvidas();
+}
+
+function origensTxt(o) { const n = { '01': 'Inscrição', '02': 'Encontreiros', '10': 'Missões' }; return Object.keys(o || {}).map(k => (n[k] || k) + ' ' + o[k]).join(' · '); }
+
+async function carregarDuvidas(dados) {
+  const box = $('#duv'); if (!box) return;
+  let d = dados;
+  if (!d) { try { d = await api('importarDuvidas', { limite: 1 }); } catch (e) { box.innerHTML = '<p class="erro-msg">' + esc(e.message) + '</p>'; return; } }
+  if (!d.total) {
+    box.innerHTML = '<p class="ajuda" style="margin:0">Todas as dúvidas foram conferidas.</p>';
+    const b = $('#bConcluir'); if (b) b.disabled = false; const t = $('#conclTxt'); if (t) t.textContent = '';
+    return;
+  }
+  const x = d.itens[0];
+  const NOME_ORIG = { '01': 'Inscrição', '02': 'Encontreiros', '10': 'Missões', CORE: 'Já na plataforma' };
+  const pessoa = p => '<div class="pessoa"><span class="chip">' + esc((NOME_ORIG[p.ORIGEM] || p.ORIGEM) + ' · ' + p.ABA) + '</span><b>' + esc(p.NOME_COMPLETO) + '</b>' +
+    '<div class="dados"><span>Nascimento</span><span>' + esc(p.DATA_NASC ? dataBR(p.DATA_NASC) : '—') + '</span><span>WhatsApp</span><span>' + esc(p.TELEFONE ? fone(p.TELEFONE) : '—') + '</span><span>' + esc(APP.cfg.NOME_ENCONTRO || 'EJC') + '</span><span>' + esc(p.ANO_ENCONTRISTA || '—') + '</span><span>Círculo</span><span>' + esc(p.CIRCULO_ENCONTRISTA || '—') + '</span><span>Bairro</span><span>' + esc(p.BAIRRO || '—') + '</span></div></div>';
+  box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap"><b>Dúvida 1 de ' + d.total + '</b><span class="chip" style="background:#fff4e5;color:var(--warn)">' + esc(x.motivo) + '</span></div>' +
+    '<div class="pilha" style="gap:10px">' + pessoa(x.a) + pessoa(x.b) +
+    '<button type="button" class="btn btn-escuro" data-dec="MESMA">' + ic('ok') + 'É a mesma pessoa</button><button type="button" class="btn btn-sec" data-dec="DIFERENTE">São pessoas diferentes</button></div>';
+  $$('[data-dec]', box).forEach(bt => bt.addEventListener('click', async () => {
+    $$('[data-dec]', box).forEach(z => z.disabled = true);
+    try { const prox = await api('importarDecidir', { a: x.a.CHAVE, b: x.b.CHAVE, decisao: bt.dataset.dec, limite: 1 }); carregarDuvidas(prox); }
+    catch (e) { toast(e.message, true); $$('[data-dec]', box).forEach(z => z.disabled = false); }
+  }));
+}
+
+/* =====================================================================
    EDIÇÕES
    ===================================================================== */
 async function vistaEdicoes(v) {
@@ -860,8 +1312,9 @@ function modalEdicao(e, lista) {
   const sugestao = novo ? String((Math.max(0, ...lista.map(x => +x.NUMERO || 0)) + 1) || '') : e.NUMERO;
   const m = abrirModal(novo ? 'Nova edição' : 'Editar edição',
     '<form id="fEd" class="grade">' +
-      '<div class="campo c4"><label for="eNum">Número</label><input class="inp" id="eNum" inputmode="numeric" value="' + esc(sugestao) + '"' + (novo ? '' : ' readonly') + '></div>' +
-      '<div class="campo c8"><label for="eTema">Tema</label><input class="inp" id="eTema" value="' + esc(e.TEMA) + '"></div>' +
+      '<div class="campo c3"><label for="eNum">Número</label><input class="inp" id="eNum" inputmode="numeric" value="' + esc(sugestao) + '"' + (novo ? '' : ' readonly') + '></div>' +
+      '<div class="campo c3"><label for="eAno">Ano</label><input class="inp" id="eAno" inputmode="numeric" maxlength="4" value="' + esc(e.ANO || (novo ? new Date().getFullYear() : '')) + '"></div>' +
+      '<div class="campo c6"><label for="eTema">Tema</label><input class="inp" id="eTema" value="' + esc(e.TEMA) + '"></div>' +
       '<div class="campo c6"><label for="eIni">Início</label><input class="inp" type="date" id="eIni" value="' + esc(e.DATA_INICIO) + '"></div>' +
       '<div class="campo c6"><label for="eFim">Fim</label><input class="inp" type="date" id="eFim" value="' + esc(e.DATA_FIM) + '"></div>' +
       '<div class="campo"><label for="eLocal">Local</label><input class="inp" id="eLocal" value="' + esc(e.LOCAL) + '"></div>' +
@@ -871,8 +1324,9 @@ function modalEdicao(e, lista) {
   $('#bSalvarEd', m).addEventListener('click', async () => {
     const b = $('#bSalvarEd', m); b.disabled = true;
     try {
-      await api('edicaoSalvar', { edicao: { ID_EDICAO: e.ID_EDICAO || '', NUMERO: $('#eNum', m).value, TEMA: $('#eTema', m).value, DATA_INICIO: $('#eIni', m).value, DATA_FIM: $('#eFim', m).value, LOCAL: $('#eLocal', m).value, STATUS: $('#eStatus', m).value } });
+      await api('edicaoSalvar', { edicao: { ID_EDICAO: e.ID_EDICAO || '', NUMERO: $('#eNum', m).value, ANO: $('#eAno', m).value, TEMA: $('#eTema', m).value, DATA_INICIO: $('#eIni', m).value, DATA_FIM: $('#eFim', m).value, LOCAL: $('#eLocal', m).value, STATUS: $('#eStatus', m).value } });
       if (novo && !APP.cfg.EDICAO_ATUAL) { try { const c = await api('config'); APP.cfg.EDICAO_ATUAL = c.EDICAO_ATUAL; atualizarTopo(); } catch (x) { /* segue */ } }
+      APP.edicoes = null;
       fecharModal(); toast('Edição salva.'); rotear();
     } catch (err) { toast(err.message, true); b.disabled = false; }
   });
@@ -887,6 +1341,7 @@ function vistaConfig(v, aba) {
   if (pode('listas.editar')) abas.push(['listas', 'Listas']);
   if (pode('usuarios.editar')) abas.push(['usuarios', 'Usuários']);
   if (pode('log.ler')) abas.push(['registro', 'Registro de alterações']);
+  if (pode('importar')) abas.push(['importacao', 'Importação']);
   if (!abas.length) { location.hash = '#/painel'; return; }
   if (!abas.some(a => a[0] === aba)) aba = abas[0][0];
   v.innerHTML = '<div class="cab"><div><h1>Configurações</h1><p>Ajustes da paróquia. Nada aqui exige mexer no código.</p></div></div>' +
@@ -896,6 +1351,7 @@ function vistaConfig(v, aba) {
   if (aba === 'listas') return cfgListas(corpo);
   if (aba === 'usuarios') return cfgUsuarios(corpo);
   if (aba === 'registro') return cfgRegistro(corpo);
+  if (aba === 'importacao') return cfgImportacao(corpo);
 }
 
 async function cfgIdentidade(box) {
@@ -908,7 +1364,8 @@ async function cfgIdentidade(box) {
   box.innerHTML = '<form id="fCfg" class="pilha">' +
     '<div class="card card-pad"><h2>Paróquia</h2><div class="ficha-topo" style="margin-bottom:16px"><div id="logoPrev">' + logoHtml(96) + '</div><div class="foto-acoes"><button type="button" class="btn btn-sec" id="bLogo">' + ic('camera') + 'Enviar brasão</button><span style="font-size:12px;color:var(--ink3)">PNG com fundo transparente fica melhor.</span><input type="file" id="arqLogo" accept="image/png,image/jpeg,image/webp" class="oculto"></div></div>' +
       '<div class="grade">' + f('NOME_PAROQUIA', 'Nome da paróquia', 'c8') + f('NOME_CURTO', 'Nome curto', 'c4', '', 'Aparece no cabeçalho') +
-      f('CIDADE_UF', 'Cidade', 'c6', ' placeholder="Serra Talhada – PE"') + f('NOME_ENCONTRO', 'Nome do encontro', 'c3', ' placeholder="EJC"') + f('SLUG', 'Identificador do link', 'c3', '', '?p=' + esc(c.SLUG)) + '</div></div>' +
+      f('CIDADE_UF', 'Cidade', 'c6', ' placeholder="Serra Talhada – PE"') + f('NOME_ENCONTRO', 'Nome do encontro', 'c3', ' placeholder="EJC"') + f('SLUG', 'Identificador do link', 'c3', '', '?p=' + esc(c.SLUG)) +
+      f('DIOCESE', 'Diocese', 'c6') + f('DDD_PADRAO', 'DDD da cidade', 'c3', ' inputmode="numeric" maxlength="2" placeholder="87"', 'Para telefones sem DDD') + f('MAPA_CENTRO', 'Centro do mapa', 'c3', ' placeholder="-7.99, -38.29"', 'Latitude, longitude') + '</div></div>' +
     '<div class="card card-pad"><h2>Cores</h2><div class="grade"><div class="campo c6"><span class="rotulo">Cor principal</span><div class="cores"><input type="color" id="corP" value="' + esc(c.COR_PRIMARIA || '#14213d') + '"><input class="inp" data-k="COR_PRIMARIA" id="k_COR_PRIMARIA" value="' + esc(c.COR_PRIMARIA) + '" maxlength="7"></div></div>' +
       '<div class="campo c6"><span class="rotulo">Cor de destaque</span><div class="cores"><input type="color" id="corS" value="' + esc(c.COR_SECUNDARIA || '#b3261e') + '"><input class="inp" data-k="COR_SECUNDARIA" id="k_COR_SECUNDARIA" value="' + esc(c.COR_SECUNDARIA) + '" maxlength="7"></div></div>' +
       '<div class="campo"><span class="rotulo">Prévia</span><div class="previa" id="previa"><div class="pt">' + esc(c.NOME_CURTO) + '</div><div class="pc"><span class="pb">Botão</span><span style="font-size:13px;color:var(--ink2)">Assim ficam o cabeçalho e os botões.</span></div></div></div></div></div>' +
