@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<title>Plataforma EJC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pri:#14213d; --sec:#b3261e;
+  --bg:#f4f5f8; --card:#ffffff; --line:#e3e6ec; --line2:#eef0f4;
+  --ink:#141a26; --ink2:#5b6475; --ink3:#8a93a4;
+  --ok:#15803d; --warn:#b45309; --bad:#b91c1c;
+  --r:14px; --r-sm:10px;
+  --sombra:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+  --sombra-lg:0 12px 32px rgba(16,24,40,.18);
+  --nav-w:236px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.45;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.oculto{display:none!important}
+svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- carregando / aviso ---------- */
+.tela-centro{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--pri)}
+.girando{width:36px;height:36px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:gira .8s linear infinite}
+.girando.escuro{border-color:var(--line);border-top-color:var(--pri)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.aviso-box{background:#fff;border-radius:var(--r);padding:28px;max-width:440px;box-shadow:var(--sombra-lg)}
+.aviso-box h1{font-size:19px;margin:0 0 8px}
+.aviso-box p{margin:0;color:var(--ink2)}
+
+/* ---------- login ---------- */
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:
+  radial-gradient(1200px 600px at 10% -10%,rgba(255,255,255,.10),transparent 60%),var(--pri)}
+.login-card{width:100%;max-width:400px;background:#fff;border-radius:18px;padding:32px 28px;box-shadow:var(--sombra-lg)}
+.login-marca{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:24px}
+.login-marca .logo{width:84px;height:84px}
+.login-marca h1{font-size:20px;margin:4px 0 0;line-height:1.25}
+.login-marca p{margin:0;color:var(--ink2);font-size:14px}
+.rodape-login{color:rgba(255,255,255,.6);font-size:12px;text-align:center;margin-top:18px}
+
+.logo{border-radius:50%;background:var(--line2);display:grid;place-items:center;overflow:hidden;flex:none;color:var(--pri);font-weight:700}
+.logo img{width:100%;height:100%;object-fit:contain}
+
+/* ---------- formulários ---------- */
+.campo{display:flex;flex-direction:column;gap:6px;min-width:0}
+.campo>label,.rotulo{font-size:13px;font-weight:600;color:var(--ink2)}
+.campo .ajuda{font-size:12px;color:var(--ink3)}
+.inp,select.inp,textarea.inp{width:100%;border:1px solid var(--line);background:#fff;border-radius:var(--r-sm);padding:11px 12px;outline:none;transition:border-color .15s,box-shadow .15s;min-height:44px}
+textarea.inp{min-height:84px;resize:vertical}
+.inp:focus{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 15%,transparent)}
+.inp[readonly]{background:var(--line2)}
+.grade{display:grid;gap:14px;grid-template-columns:repeat(12,1fr)}
+.grade>*{grid-column:span 12}
+@media(min-width:720px){
+  .c6{grid-column:span 6!important}.c5{grid-column:span 5!important}.c2{grid-column:span 2!important}.c4{grid-column:span 4!important}.c3{grid-column:span 3!important}.c8{grid-column:span 8!important}.c9{grid-column:span 9!important}
+}
+.check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:14px}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--pri)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:var(--r-sm);padding:10px 16px;font-weight:600;font-size:14px;cursor:pointer;min-height:42px;transition:filter .15s,background .15s;white-space:nowrap;text-decoration:none}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-pri{background:var(--sec);color:#fff}
+.btn-pri:hover:not(:disabled){filter:brightness(1.07)}
+.btn-escuro{background:var(--pri);color:#fff}
+.btn-sec{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-sec:hover:not(:disabled){background:var(--line2)}
+.btn-fantasma{background:transparent;color:var(--ink2)}
+.btn-fantasma:hover{background:var(--line2)}
+.btn-perigo{background:#fff;border-color:#f1c4c4;color:var(--bad)}
+.btn-bloco{width:100%}
+.btn-ic{padding:0;width:40px;min-height:40px}
+.erro-msg{color:var(--bad);font-size:14px;min-height:20px;margin:10px 0 0}
+
+/* ---------- app ---------- */
+.topo{position:sticky;top:0;z-index:30;background:var(--pri);color:#fff;height:62px;display:flex;align-items:center;gap:12px;padding:0 16px;padding-top:env(safe-area-inset-top)}
+.topo .logo{width:38px;height:38px;background:rgba(255,255,255,.12);color:#fff}
+.topo-nome{min-width:0;flex:1}
+.topo-nome b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo-nome span{display:block;font-size:12px;opacity:.72}
+.topo .btn-fantasma{color:#fff}
+.topo .btn-fantasma:hover{background:rgba(255,255,255,.12)}
+.avatar{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-weight:600;font-size:13px}
+
+.corpo{display:flex;min-height:calc(100vh - 62px)}
+.nav{display:none}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;color:var(--ink2);text-decoration:none;font-weight:500}
+.nav a:hover{background:var(--line2);color:var(--ink)}
+.nav a.ativo{background:color-mix(in srgb,var(--pri) 9%,#fff);color:var(--pri);font-weight:600}
+.nav-baixo{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+.nav-baixo a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 8px;font-size:11px;color:var(--ink3);text-decoration:none;font-weight:500}
+.nav-baixo a.ativo{color:var(--pri);font-weight:600}
+.conteudo{flex:1;min-width:0;padding:20px 16px 96px;max-width:1180px;margin:0 auto;width:100%}
+@media(min-width:900px){
+  .nav{display:flex;flex-direction:column;gap:4px;width:var(--nav-w);flex:none;padding:18px 12px;border-right:1px solid var(--line);background:#fff;position:sticky;top:62px;height:calc(100vh - 62px)}
+  .nav-baixo{display:none}
+  .conteudo{padding:28px 32px 48px}
+}
+
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.cab h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.cab p{margin:4px 0 0;color:var(--ink2);font-size:14px}
+.cab .acoes{display:flex;gap:8px;flex-wrap:wrap}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sombra)}
+.card-pad{padding:18px}
+.card h2{font-size:15px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.card h2 small{font-weight:500;color:var(--ink3);font-size:13px}
+.pilha{display:flex;flex-direction:column;gap:16px}
+
+/* ---------- painel ---------- */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+@media(min-width:900px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{padding:16px}
+.kpi .rot{font-size:13px;color:var(--ink2);font-weight:500}
+.kpi .val{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:4px;color:var(--pri)}
+.kpi .sub{font-size:12px;color:var(--ink3);margin-top:2px}
+.duas{display:grid;gap:16px}
+@media(min-width:900px){.duas{grid-template-columns:1fr 1fr}}
+.barras{display:flex;flex-direction:column;gap:10px}
+.barra-l{display:grid;grid-template-columns:minmax(90px,38%) 1fr 34px;align-items:center;gap:10px;font-size:13px}
+.barra-l .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
+.barra-l .tr{height:10px;background:var(--line2);border-radius:6px;overflow:hidden}
+.barra-l .pr{height:100%;background:var(--pri);border-radius:6px}
+.barra-l .n{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.vazio{color:var(--ink3);font-size:14px;padding:12px 0;text-align:center}
+.aniv{display:flex;flex-direction:column}
+.aniv a{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line2);text-decoration:none}
+.aniv a:last-child{border-bottom:0}
+.dia{width:38px;height:38px;border-radius:10px;background:color-mix(in srgb,var(--sec) 10%,#fff);color:var(--sec);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+
+/* ---------- jovens ---------- */
+.filtros{display:grid;gap:10px;grid-template-columns:1fr;margin-bottom:14px}
+@media(min-width:720px){.filtros{grid-template-columns:2fr 1fr 1fr 1fr}}
+.busca{position:relative}
+.busca svg{position:absolute;left:12px;top:12px;color:var(--ink3)}
+.busca .inp{padding-left:40px}
+.lista-j{display:flex;flex-direction:column}
+.item-j{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line2);text-decoration:none;color:inherit}
+.item-j:hover{background:#fafbfc}
+.item-j:last-child{border-bottom:0}
+.foto-p{width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,var(--pri) 10%,#fff);color:var(--pri);display:grid;place-items:center;font-weight:600;font-size:14px;flex:none;overflow:hidden}
+.foto-p img{width:100%;height:100%;object-fit:cover}
+.item-j .info{flex:1;min-width:0}
+.item-j .info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.item-j .info span{display:block;font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item-j .lado{display:flex;gap:6px;align-items:center;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--line2);color:var(--ink2);white-space:nowrap}
+.chip .bola{width:8px;height:8px;border-radius:50%}
+.chip.ok{background:#e7f6ec;color:var(--ok)}
+.chip.inativo{background:#f3f4f6;color:var(--ink3)}
+.chip.destaque{background:color-mix(in srgb,var(--sec) 12%,#fff);color:var(--sec)}
+.chip.escuro{background:color-mix(in srgb,var(--pri) 10%,#fff);color:var(--pri)}
+.contagem{font-size:13px;color:var(--ink2);padding:10px 16px;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;align-items:center}
+@media(max-width:560px){.item-j .lado .chip:not(.inativo){display:none}}
+
+/* ---------- ficha ---------- */
+.ficha-topo{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.foto-g{width:112px;height:112px;border-radius:18px;background:color-mix(in srgb,var(--pri) 8%,#fff);color:var(--pri);display:grid;place-items:center;font-size:32px;font-weight:700;overflow:hidden;position:relative;flex:none;border:1px solid var(--line)}
+.foto-g img{width:100%;height:100%;object-fit:cover}
+.foto-acoes{display:flex;flex-direction:column;gap:8px}
+.dons{display:flex;flex-wrap:wrap;gap:8px}
+.dom{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;font-weight:500;color:var(--ink2)}
+.dom.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.contato-l{display:grid;grid-template-columns:1fr;gap:8px;padding:12px;border:1px solid var(--line2);border-radius:var(--r-sm);background:#fbfbfd}
+@media(min-width:720px){.contato-l{grid-template-columns:150px 1.3fr 1fr 1fr 40px;align-items:end}}
+.barra-salvar{position:sticky;bottom:72px;z-index:20;margin-top:16px;display:flex;justify-content:flex-end;gap:10px;padding:12px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sombra)}
+@media(min-width:900px){.barra-salvar{bottom:16px}}
+.linha-tempo{list-style:none;margin:0;padding:0}
+.linha-tempo li{display:flex;gap:12px;padding:8px 0;font-size:14px}
+.linha-tempo .pt{width:10px;height:10px;border-radius:50%;background:var(--pri);margin-top:5px;flex:none}
+.linha-tempo small{color:var(--ink3);display:block}
+
+/* ---------- edições / config ---------- */
+.edicoes{display:grid;gap:12px}
+@media(min-width:720px){.edicoes{grid-template-columns:repeat(2,1fr)}}
+.ed-card{padding:18px;display:flex;flex-direction:column;gap:10px}
+.ed-card .num{font-size:13px;font-weight:600;color:var(--ink3)}
+.ed-card h3{margin:0;font-size:17px}
+.ed-card .meta{font-size:13px;color:var(--ink2);display:flex;flex-direction:column;gap:2px}
+.ed-card .rod{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.ed-card.atual{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri),var(--sombra)}
+.abas{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.abas a{padding:10px 14px;text-decoration:none;color:var(--ink2);font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+.abas a.ativo{color:var(--pri);border-color:var(--pri);font-weight:600}
+.cores{display:flex;gap:10px;align-items:center}
+.cores input[type=color]{width:46px;height:44px;border:1px solid var(--line);border-radius:10px;padding:3px;background:#fff;cursor:pointer}
+.previa{border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.previa .pt{background:var(--pv-pri);color:#fff;padding:14px 16px;font-weight:600;display:flex;align-items:center;gap:10px}
+.previa .pc{padding:16px;background:#fff;display:flex;gap:10px;align-items:center}
+.previa .pb{background:var(--pv-sec);color:#fff;border-radius:8px;padding:8px 14px;font-weight:600;font-size:13px}
+.mods{display:grid;gap:8px}
+@media(min-width:720px){.mods{grid-template-columns:repeat(2,1fr)}}
+.mod{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:var(--r-sm);cursor:pointer;align-items:flex-start}
+.mod input{width:18px;height:18px;accent-color:var(--pri);margin-top:2px}
+.mod b{display:block;font-size:14px}
+.mod span{font-size:12px;color:var(--ink2)}
+.listas-wrap{display:grid;gap:16px}
+@media(min-width:900px){.listas-wrap{grid-template-columns:240px 1fr}}
+.listas-menu{display:flex;flex-direction:column;gap:2px;padding:8px}
+.listas-menu button{text-align:left;border:0;background:none;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--ink2);font-weight:500;display:flex;justify-content:space-between}
+.listas-menu button.ativo{background:color-mix(in srgb,var(--pri) 9%,#fff);color:var(--pri);font-weight:600}
+.item-lista{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line2)}
+.item-lista .inp{min-height:40px;padding:8px 10px}
+.item-lista input[type=color]{width:40px;height:40px;border:1px solid var(--line);border-radius:8px;padding:2px;background:#fff;flex:none}
+.tabela{width:100%;border-collapse:collapse;font-size:14px}
+.tabela th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink3);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tabela td{padding:11px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+.tabela tr:last-child td{border-bottom:0}
+.rolavel{overflow-x:auto}
+
+/* ---------- modal / toast ---------- */
+.fundo{position:fixed;inset:0;z-index:60;background:rgba(15,20,32,.48);display:flex;align-items:flex-end;justify-content:center;animation:surge .15s ease}
+@media(min-width:640px){.fundo{align-items:center;padding:24px}}
+.modal{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;box-shadow:var(--sombra-lg);animation:sobe .2s ease}
+@media(min-width:640px){.modal{border-radius:18px}}
+.modal-cab{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 6px}
+.modal-cab h3{margin:0;font-size:18px}
+.modal-corpo{padding:12px 20px 20px}
+.modal-rod{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px 20px;border-top:1px solid var(--line2)}
+@keyframes surge{from{opacity:0}}
+@keyframes sobe{from{transform:translateY(24px);opacity:.5}}
+.toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:80;display:flex;flex-direction:column;gap:8px;width:min(92vw,420px)}
+@media(min-width:900px){.toasts{bottom:24px}}
+.toast{background:#111827;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;box-shadow:var(--sombra-lg);animation:sobe .2s ease}
+.toast.erro{background:var(--bad)}
+.senha-box{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.08em;text-align:center;padding:16px;background:var(--line2);border-radius:12px;margin:12px 0;user-select:all}
+.cortador{display:flex;flex-direction:column;align-items:center;gap:14px}
+.cortador canvas{width:280px;height:280px;border-radius:16px;touch-action:none;cursor:grab;background:#e5e7eb}
+.cortador input[type=range]{width:280px;accent-color:var(--pri)}
+.carregando-bloco{display:flex;justify-content:center;padding:48px 0}
+.menu-usuario{position:absolute;right:12px;top:58px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sombra-lg);min-width:220px;padding:6px;z-index:50}
+.menu-usuario .quem{padding:10px 12px;border-bottom:1px solid var(--line2);margin-bottom:4px}
+.menu-usuario .quem b{display:block;font-size:14px}
+.menu-usuario .quem span{font-size:12px;color:var(--ink2)}
+.menu-usuario button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:none;padding:10px 12px;border-radius:8px;cursor:pointer;text-align:left}
+.menu-usuario button:hover{background:var(--line2)}
+.rodape-marca{font-size:12px;color:var(--ink3);text-align:center;margin-top:28px}
+</style>
+</head>
+<body>
+
+<div id="boot" class="tela-centro"><div class="girando"></div></div>
+<div id="raiz"></div>
+<div id="toasts" class="toasts"></div>
+
+<script src="paroquias.js"></script>
+<script>
+'use strict';
+/* =====================================================================
+   PLATAFORMA EJC · SITE ÚNICO
+   Descobre a paróquia pelo link (?p=slug), conversa com o motor dela
+   (Apps Script) e monta as telas. Nenhuma senha fica neste arquivo.
+   ===================================================================== */
+
+const APP = { slug: '', api: '', token: '', usuario: null, cfg: {}, listas: {}, jovens: null, fotos: {} };
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const raiz = document.getElementById('raiz');
+
+/* ---------- ícones ---------- */
+const ICONES = {
+  painel: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+  jovens: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.5 14.6c2.5.2 4.3 1.9 5 4.9"/>',
+  edicoes: '<rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+  config: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  busca: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  mais: '<path d="M12 5v14M5 12h14"/>',
+  voltar: '<path d="M15 18l-6-6 6-6"/>',
+  fechar: '<path d="M18 6 6 18M6 6l12 12"/>',
+  baixar: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+  lixo: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  cima: '<path d="m6 15 6-6 6 6"/>',
+  baixo: '<path d="m6 9 6 6 6-6"/>',
+  sair: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+  chave: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M15 8l2 2"/>',
+  whats: '<path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 2 2.4 4.2 4.6 4.6l1.1-1.1 2 1-.3 1.3c-3.7.5-8.2-4-7.7-7.7l1.3-.3 1 2z"/>'
+};
+const ic = (n, cls) => '<svg class="ic ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONES[n] || '') + '</svg>';
+
+/* ---------- utilidades ---------- */
+function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function iniciais(nome) { const p = String(nome || '').trim().split(/\s+/).filter(Boolean); return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); }
+function dataBR(iso) { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
+function dataHoraBR(iso) { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/); return m ? m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] + ':' + m[5] : dataBR(iso); }
+function idade(iso) { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return null; const h = new Date(); let i = h.getFullYear() - +m[1]; if (h.getMonth() + 1 < +m[2] || (h.getMonth() + 1 === +m[2] && h.getDate() < +m[3])) i--; return i; }
+function fone(s) { const d = String(s || '').replace(/\D/g, ''); if (d.length === 11) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7); if (d.length === 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6); return d; }
+function semAcento(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+function hoje() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function pode(p) { return APP.usuario && (APP.usuario.perfil === 'ADMIN' || (APP.usuario.permissoes || []).indexOf(p) >= 0); }
+function itensLista(nome, incluirInativos) { return (APP.listas[nome] || []).filter(i => incluirInativos || i.ATIVO); }
+function corDe(lista, valor) { const i = (APP.listas[lista] || []).find(x => x.VALOR === valor); return i && i.COR ? i.COR : ''; }
+function opcoes(lista, atual, vazio) {
+  const itens = itensLista(lista).map(i => i.VALOR);
+  if (atual && itens.indexOf(atual) < 0) itens.push(atual);
+  return (vazio !== false ? '<option value="">' + esc(vazio || 'Selecione') + '</option>' : '') + itens.map(v => '<option' + (v === atual ? ' selected' : '') + '>' + esc(v) + '</option>').join('');
+}
+function guardar(chave, valor) { try { if (valor === null) localStorage.removeItem(chave); else localStorage.setItem(chave, valor); } catch (e) { /* navegador sem armazenamento */ } }
+function recuperar(chave) { try { return localStorage.getItem(chave); } catch (e) { return null; } }
+
+const PERFIS = {
+  ADMIN: ['Administrador', 'Acesso total, inclusive configurações e usuários'],
+  COORD_GERAL: ['Coordenação geral', 'Jovens, edições e listas; vê o registro de alterações'],
+  SECRETARIA: ['Secretaria', 'Cadastra e edita jovens'],
+  FINANCAS: ['Finanças', 'Consulta jovens; usa o módulo de finanças'],
+  SAUDE: ['Saúde', 'Consulta jovens; usa o módulo de saúde'],
+  CHECKIN: ['Check-in', 'Só faz check-in em eventos']
+};
+const STATUS_ED = { PLANEJAMENTO: 'Planejamento', INSCRICOES: 'Inscrições abertas', MONTAGEM: 'Montagem das equipes', EM_ANDAMENTO: 'Em andamento', ENCERRADA: 'Encerrada' };
+const NOMES_LISTAS = { EQUIPE: 'Equipes', CIRCULO: 'Círculos', FUNCAO: 'Funções', AREA_PASTORAL: 'Áreas pastorais', LOCAL: 'Locais', DOM: 'Dons', SEXO: 'Sexo', ESTADO_CIVIL: 'Estado civil', TIPO_CONTATO: 'Tipos de contato', FORMA_PAGAMENTO: 'Formas de pagamento' };
+const MODULOS = { ENC: ['Encontro', 'Inscrição, gestão, equipes, Painel do Tempo e avaliações'], COM: ['Comunidade', 'Presença em missões e festas'], EVT: ['Eventos', 'Ingressos, doações, check-in e placar'], FIN: ['Finanças', 'Lançamentos, quermesse e loja'], SAU: ['Saúde', 'Fichas de saúde do encontro'] };
+
+/* ---------- comunicação com o motor ---------- */
+async function api(acao, dados) {
+  let resp;
+  try {
+    resp = await fetch(APP.api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ acao: acao, token: APP.token, dados: dados || {} }) });
+  } catch (e) {
+    throw new Error('Sem conexão com o servidor. Confira a internet e tente de novo.');
+  }
+  let j;
+  try { j = await resp.json(); } catch (e) { throw new Error('O servidor respondeu de forma inesperada.'); }
+  if (!j.ok) {
+    if (j.codigo === 'SESSAO') { encerrarSessao(); throw new Error(j.erro); }
+    if (j.codigo === 'TROCAR_SENHA') { modalTrocarSenha(true); }
+    const e = new Error(j.erro || 'Erro desconhecido.'); e.codigo = j.codigo; throw e;
+  }
+  return j.dados;
+}
+
+function toast(msg, erro) {
+  const t = document.createElement('div');
+  t.className = 'toast' + (erro ? ' erro' : '');
+  t.textContent = msg;
+  const box = $('#toasts'); while (box.children.length >= 3) box.firstChild.remove();
+  box.appendChild(t);
+  setTimeout(() => t.remove(), erro ? 5200 : 3200);
+}
+
+/* ---------- partida ---------- */
+async function iniciar() {
+  const cfgGeral = window.PLATAFORMA || { paroquias: {} };
+  const params = new URLSearchParams(location.search);
+  let slug = (params.get('p') || '').toLowerCase();
+  const slugs = Object.keys(cfgGeral.paroquias || {});
+  if (!slug && slugs.length === 1) slug = slugs[0];
+  const p = (cfgGeral.paroquias || {})[slug];
+  if (!p || !/^https:\/\//.test(p.api || '')) {
+    $('#boot').innerHTML = '<div class="aviso-box"><h1>Paróquia não encontrada</h1><p>Confira o link que você recebeu. Ele termina com <b>?p=</b> e o nome da sua paróquia.</p></div>';
+    return;
+  }
+  APP.slug = slug; APP.api = p.api;
+  APP.token = recuperar('ejc_token_' + slug) || '';
+
+  const cfgGuardada = recuperar('ejc_cfg_' + slug);
+  if (cfgGuardada) { try { aplicarIdentidade(JSON.parse(cfgGuardada)); } catch (e) { /* ignora */ } }
+  try {
+    const cfg = await api('config');
+    aplicarIdentidade(cfg);
+    guardar('ejc_cfg_' + slug, JSON.stringify(cfg));
+  } catch (e) {
+    if (!cfgGuardada) {
+      $('#boot').innerHTML = '<div class="aviso-box"><h1>Não foi possível abrir</h1><p>' + esc(e.message) + '</p></div>';
+      return;
+    }
+  }
+
+  if (APP.token) {
+    try {
+      const s = await api('sessao');
+      APP.usuario = s.usuario;
+      await entrarNoApp();
+      return;
+    } catch (e) { APP.token = ''; }
+  }
+  telaLogin();
+}
+
+function aplicarIdentidade(cfg) {
+  APP.cfg = cfg || {};
+  const r = document.documentElement.style;
+  if (/^#[0-9a-f]{6}$/i.test(cfg.COR_PRIMARIA || '')) { r.setProperty('--pri', cfg.COR_PRIMARIA); $('meta[name=theme-color]').setAttribute('content', cfg.COR_PRIMARIA); }
+  if (/^#[0-9a-f]{6}$/i.test(cfg.COR_SECUNDARIA || '')) r.setProperty('--sec', cfg.COR_SECUNDARIA);
+  document.title = (cfg.NOME_CURTO || 'Plataforma') + ' · ' + ((window.PLATAFORMA && window.PLATAFORMA.nome) || 'Plataforma EJC');
+}
+
+function logoHtml(tam) {
+  const c = APP.cfg;
+  return '<div class="logo" style="width:' + tam + 'px;height:' + tam + 'px">' + (c.LOGO ? '<img src="' + c.LOGO + '" alt="">' : '<span style="font-size:' + Math.round(tam / 2.8) + 'px">' + esc(iniciais(c.NOME_CURTO || c.NOME_PAROQUIA || 'P')) + '</span>') + '</div>';
+}
+
+/* ---------- login ---------- */
+function telaLogin() {
+  $('#boot').classList.add('oculto');
+  const c = APP.cfg;
+  raiz.innerHTML = '<div class="login-wrap"><div><form class="login-card" id="fLogin" autocomplete="on">' +
+    '<div class="login-marca">' + logoHtml(84) + '<h1>' + esc(c.NOME_PAROQUIA || 'Plataforma') + '</h1><p>Área da coordenação · ' + esc(c.NOME_ENCONTRO || 'EJC') + '</p></div>' +
+    '<div class="pilha"><div class="campo"><label for="lLogin">Login</label><input class="inp" id="lLogin" name="username" autocomplete="username" autocapitalize="none" required></div>' +
+    '<div class="campo"><label for="lSenha">Senha</label><input class="inp" id="lSenha" name="password" type="password" autocomplete="current-password" required></div>' +
+    '<button class="btn btn-pri btn-bloco" id="bEntrar">Entrar</button></div><p class="erro-msg" id="lErro"></p></form>' +
+    '<div class="rodape-login">' + esc((window.PLATAFORMA && window.PLATAFORMA.nome) || 'Plataforma EJC') + '</div></div></div>';
+  $('#fLogin').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const b = $('#bEntrar'); b.disabled = true; b.textContent = 'Entrando...'; $('#lErro').textContent = '';
+    try {
+      const r = await api('login', { login: $('#lLogin').value, senha: $('#lSenha').value });
+      APP.token = r.token; APP.usuario = r.usuario;
+      guardar('ejc_token_' + APP.slug, r.token);
+      await entrarNoApp();
+    } catch (e) {
+      $('#lErro').textContent = e.message; b.disabled = false; b.textContent = 'Entrar';
+    }
+  });
+  $('#lLogin').focus();
+}
+
+function encerrarSessao() {
+  APP.token = ''; APP.usuario = null; APP.jovens = null;
+  guardar('ejc_token_' + APP.slug, null);
+  fecharModal();
+  telaLogin();
+}
+
+async function sair() {
+  try { await api('sair'); } catch (e) { /* já saiu */ }
+  encerrarSessao();
+}
+
+/* ---------- casca do app ---------- */
+async function entrarNoApp() {
+  $('#boot').classList.add('oculto');
+  if (APP.usuario.trocarSenha) { montarCasca(); modalTrocarSenha(true); return; }
+  try { APP.listas = await api('listasObter'); } catch (e) { APP.listas = {}; }
+  montarCasca();
+  if (!location.hash || location.hash === '#/') location.hash = pode('painel.ler') ? '#/painel' : '#/edicoes';
+  rotear();
+}
+
+function itensMenu() {
+  const m = [];
+  if (pode('painel.ler')) m.push(['#/painel', 'painel', 'Painel']);
+  if (pode('jovens.ler')) m.push(['#/jovens', 'jovens', 'Jovens']);
+  if (pode('edicoes.ler')) m.push(['#/edicoes', 'edicoes', 'Edições']);
+  if (pode('config.editar') || pode('listas.editar') || pode('log.ler')) m.push(['#/config', 'config', 'Configurações']);
+  return m;
+}
+
+function montarCasca() {
+  const c = APP.cfg, u = APP.usuario;
+  const menu = itensMenu();
+  raiz.innerHTML =
+    '<header class="topo">' + logoHtml(38) +
+      '<div class="topo-nome"><b>' + esc(c.NOME_CURTO || c.NOME_PAROQUIA) + '</b><span id="topoEd">' + esc(textoTopo()) + '</span></div>' +
+      '<button class="btn btn-fantasma btn-ic" id="bUsuario" aria-label="Menu do usuário"><span class="avatar">' + esc(iniciais(u.nome)) + '</span></button>' +
+    '</header>' +
+    '<div class="corpo"><nav class="nav">' + menu.map(i => '<a href="' + i[0] + '" data-r="' + i[1] + '">' + ic(i[1]) + i[2] + '</a>').join('') + '</nav>' +
+    '<main class="conteudo" id="vista"></main></div>' +
+    '<nav class="nav-baixo">' + menu.map(i => '<a href="' + i[0] + '" data-r="' + i[1] + '">' + ic(i[1]) + i[2] + '</a>').join('') + '</nav>';
+  $('#bUsuario').addEventListener('click', alternarMenuUsuario);
+}
+
+function alternarMenuUsuario(ev) {
+  ev.stopPropagation();
+  const ex = $('.menu-usuario');
+  if (ex) { ex.remove(); return; }
+  const u = APP.usuario;
+  const m = document.createElement('div');
+  m.className = 'menu-usuario';
+  m.innerHTML = '<div class="quem"><b>' + esc(u.nome) + '</b><span>' + esc((PERFIS[u.perfil] || [u.perfil])[0]) + ' · ' + esc(u.login) + '</span></div>' +
+    '<button data-a="senha">' + ic('chave') + 'Alterar senha</button><button data-a="sair">' + ic('sair') + 'Sair</button>';
+  document.body.appendChild(m);
+  m.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    m.remove();
+    if (b.dataset.a === 'sair') sair(); else modalTrocarSenha(false);
+  });
+  setTimeout(() => document.addEventListener('click', function f(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('click', f); } }), 0);
+}
+
+window.addEventListener('hashchange', () => { if (APP.usuario && !APP.usuario.trocarSenha) rotear(); });
+
+function rotear() {
+  const partes = location.hash.replace(/^#\/?/, '').split('/');
+  const r = partes[0] || 'painel';
+  $$('.nav a, .nav-baixo a').forEach(a => a.classList.toggle('ativo', a.dataset.r === (r === 'jovem' ? 'jovens' : r)));
+  window.scrollTo(0, 0);
+  const v = $('#vista'); if (!v) return;
+  if (r === 'painel' && pode('painel.ler')) return vistaPainel(v);
+  if (r === 'jovens' && pode('jovens.ler')) return vistaJovens(v);
+  if (r === 'jovem' && pode('jovens.ler')) return vistaFicha(v, decodeURIComponent(partes[1] || 'novo'));
+  if (r === 'edicoes' && pode('edicoes.ler')) return vistaEdicoes(v);
+  if (r === 'config') return vistaConfig(v, partes[1] || '');
+  const primeiro = itensMenu()[0];
+  if (primeiro && location.hash !== primeiro[0]) location.hash = primeiro[0];
+  else v.innerHTML = '<div class="card card-pad vazio">Seu perfil ainda não tem telas neste módulo.</div>';
+}
+
+function carregando(v) { v.innerHTML = '<div class="carregando-bloco"><div class="girando escuro"></div></div>'; }
+function falha(v, e) { v.innerHTML = '<div class="card card-pad"><b>Não foi possível carregar.</b><p class="erro-msg">' + esc(e.message) + '</p><button class="btn btn-sec" onclick="rotear()">Tentar de novo</button></div>'; }
+
+/* =====================================================================
+   PAINEL
+   ===================================================================== */
+async function vistaPainel(v) {
+  carregando(v);
+  let d;
+  try { d = await api('painel'); } catch (e) { return falha(v, e); }
+  const mes = new Date().toLocaleDateString('pt-BR', { month: 'long' });
+  const ed = d.edicaoAtual;
+  v.innerHTML =
+    '<div class="cab"><div><h1>Painel</h1><p>Visão geral da juventude da paróquia</p></div>' +
+    (pode('jovens.editar') ? '<div class="acoes"><a class="btn btn-pri" href="#/jovem/novo">' + ic('mais') + 'Novo jovem</a></div>' : '') + '</div>' +
+    '<div class="kpis">' +
+      kpi('Jovens ativos', d.totalAtivos, d.totalInativos ? d.totalInativos + ' inativos' : 'nenhum inativo') +
+      kpi('Novos em 30 dias', d.novos30, 'cadastros recentes') +
+      kpi('Aniversariantes', d.aniversariantes.length, 'em ' + mes) +
+      kpi('Edição atual', ed ? (APP.cfg.NOME_ENCONTRO || '') + ' ' + ed.NUMERO : '—', ed ? (STATUS_ED[ed.STATUS] || ed.STATUS) : 'nenhuma definida') +
+    '</div>' +
+    '<div class="duas">' +
+      '<div class="card card-pad"><h2>Por área pastoral</h2>' + barras(d.porArea) + '</div>' +
+      '<div class="card card-pad"><h2>Por ano em que fez o encontro</h2>' + barras(d.porAno, true) + '</div>' +
+      '<div class="card card-pad"><h2>Faixa etária</h2>' + barras(d.faixas, false, true) + '</div>' +
+      '<div class="card card-pad"><h2>Aniversariantes de ' + esc(mes) + ' <small>' + d.aniversariantes.length + '</small></h2>' +
+        (d.aniversariantes.length ? '<div class="aniv">' + d.aniversariantes.map(a => '<a href="#/jovem/' + encodeURIComponent(a.id) + '"><span class="dia">' + a.dia + '</span><span style="flex:1">' + esc(a.nome) + '</span>' + (a.idade !== null ? '<span class="chip">completa ' + a.idade + '</span>' : '') + '</a>').join('') + '</div>' : '<div class="vazio">Ninguém faz aniversário este mês.</div>') +
+      '</div>' +
+    '</div>';
+}
+function kpi(rot, val, sub) { return '<div class="card kpi"><div class="rot">' + esc(rot) + '</div><div class="val">' + esc(val) + '</div><div class="sub">' + esc(sub) + '</div></div>'; }
+function barras(obj, ordenarChave, manterOrdem) {
+  let pares = Object.keys(obj || {}).map(k => [k, obj[k]]);
+  if (manterOrdem) pares = pares.filter(p => p[1] > 0);
+  else if (ordenarChave) pares.sort((a, b) => (/^\d/.test(a[0]) ? 0 : 1) - (/^\d/.test(b[0]) ? 0 : 1) || String(b[0]).localeCompare(String(a[0])));
+  else pares.sort((a, b) => b[1] - a[1]);
+  if (!pares.length) return '<div class="vazio">Sem dados ainda.</div>';
+  const max = Math.max.apply(null, pares.map(p => p[1])) || 1;
+  return '<div class="barras">' + pares.slice(0, 12).map(p => '<div class="barra-l"><span class="nm" title="' + esc(p[0]) + '">' + esc(p[0]) + '</span><span class="tr"><span class="pr" style="display:block;width:' + Math.max(3, Math.round(p[1] / max * 100)) + '%"></span></span><span class="n">' + p[1] + '</span></div>').join('') + '</div>';
+}
+
+/* =====================================================================
+   JOVENS · LISTA
+   ===================================================================== */
+const FILTRO = { texto: '', area: '', ano: '', status: 'ATIVO' };
+
+async function vistaJovens(v) {
+  v.innerHTML =
+    '<div class="cab"><div><h1>Jovens</h1><p>Cadastro central da paróquia</p></div><div class="acoes">' +
+      '<button class="btn btn-sec" id="bExportar">' + ic('baixar') + 'Exportar</button>' +
+      (pode('jovens.editar') ? '<a class="btn btn-pri" href="#/jovem/novo">' + ic('mais') + 'Novo jovem</a>' : '') +
+    '</div></div>' +
+    '<div class="filtros">' +
+      '<div class="busca">' + ic('busca') + '<input class="inp" id="fTexto" placeholder="Buscar por nome, apelido, telefone ou bairro" value="' + esc(FILTRO.texto) + '"></div>' +
+      '<select class="inp" id="fArea">' + opcoes('AREA_PASTORAL', FILTRO.area, 'Todas as áreas') + '</select>' +
+      '<select class="inp" id="fAno"><option value="">Todos os anos</option></select>' +
+      '<select class="inp" id="fStatus"><option value="ATIVO">Ativos</option><option value="INATIVO">Inativos</option><option value="">Todos</option></select>' +
+    '</div><div class="card" id="listaJ"><div class="carregando-bloco"><div class="girando escuro"></div></div></div>';
+  $('#fStatus').value = FILTRO.status;
+  try { APP.jovens = await api('jovensListar'); } catch (e) { return falha($('#listaJ'), e); }
+  const anos = Array.from(new Set(APP.jovens.map(j => j.ANO_ENCONTRISTA).filter(Boolean))).sort().reverse();
+  $('#fAno').innerHTML = '<option value="">Todos os anos</option>' + anos.map(a => '<option' + (a === FILTRO.ano ? ' selected' : '') + '>' + esc(a) + '</option>').join('') + '<option value="-"' + (FILTRO.ano === '-' ? ' selected' : '') + '>Ainda não fez</option>';
+  const atualizar = () => {
+    FILTRO.texto = $('#fTexto').value; FILTRO.area = $('#fArea').value; FILTRO.ano = $('#fAno').value; FILTRO.status = $('#fStatus').value;
+    desenharLista();
+  };
+  $('#fTexto').addEventListener('input', atualizar);
+  ['#fArea', '#fAno', '#fStatus'].forEach(s => $(s).addEventListener('change', atualizar));
+  $('#bExportar').addEventListener('click', exportarCSV);
+  desenharLista();
+}
+
+function jovensFiltrados() {
+  const t = semAcento(FILTRO.texto).trim();
+  const tNum = FILTRO.texto.replace(/\D/g, '');
+  return (APP.jovens || []).filter(j => {
+    if (FILTRO.status && (j.STATUS || 'ATIVO') !== FILTRO.status) return false;
+    if (FILTRO.area && j.AREA_PASTORAL !== FILTRO.area) return false;
+    if (FILTRO.ano === '-' && j.ANO_ENCONTRISTA) return false;
+    if (FILTRO.ano && FILTRO.ano !== '-' && j.ANO_ENCONTRISTA !== FILTRO.ano) return false;
+    if (t) {
+      const alvo = semAcento([j.NOME_COMPLETO, j.APELIDO, j.BAIRRO, j.EMAIL].join(' '));
+      if (alvo.indexOf(t) < 0 && !(tNum.length >= 4 && String(j.TELEFONE).indexOf(tNum) >= 0)) return false;
+    }
+    return true;
+  }).sort((a, b) => semAcento(a.NOME_COMPLETO).localeCompare(semAcento(b.NOME_COMPLETO)));
+}
+
+function desenharLista() {
+  const box = $('#listaJ'); if (!box) return;
+  const lista = jovensFiltrados();
+  if (!APP.jovens.length) {
+    box.innerHTML = '<div class="card-pad vazio">Nenhum jovem cadastrado ainda.' + (pode('jovens.editar') ? '<br><br><a class="btn btn-pri" href="#/jovem/novo">' + ic('mais') + 'Cadastrar o primeiro</a>' : '') + '</div>';
+    return;
+  }
+  const mostrar = lista.slice(0, 300);
+  box.innerHTML = '<div class="contagem"><span>' + lista.length + (lista.length === 1 ? ' jovem' : ' jovens') + '</span>' + (lista.length > 300 ? '<span>mostrando os 300 primeiros; refine a busca</span>' : '') + '</div>' +
+    (mostrar.length ? '<div class="lista-j">' + mostrar.map(itemJovem).join('') + '</div>' : '<div class="card-pad vazio">Nenhum jovem encontrado com esses filtros.</div>');
+  mostrar.filter(j => j.TEM_FOTO).slice(0, 40).forEach(j => carregarFoto(j.ID_JOVEM, img => {
+    const el = box.querySelector('[data-foto="' + j.ID_JOVEM + '"]'); if (el) el.innerHTML = '<img src="' + img + '" alt="">';
+  }));
+}
+
+function itemJovem(j) {
+  const id = idade(j.DATA_NASC);
+  const linha2 = [j.APELIDO && j.APELIDO !== j.NOME_COMPLETO ? j.APELIDO : '', id !== null ? id + ' anos' : '', j.TELEFONE ? fone(j.TELEFONE) : '', j.AREA_PASTORAL].filter(Boolean).join(' · ');
+  const cor = corDe('CIRCULO', j.CIRCULO_ENCONTRISTA);
+  return '<a class="item-j" href="#/jovem/' + encodeURIComponent(j.ID_JOVEM) + '"><span class="foto-p" data-foto="' + esc(j.ID_JOVEM) + '">' + esc(iniciais(j.NOME_COMPLETO)) + '</span>' +
+    '<span class="info"><b>' + esc(j.NOME_COMPLETO) + '</b><span>' + esc(linha2 || j.ID_JOVEM) + '</span></span><span class="lado">' +
+    (j.ANO_ENCONTRISTA ? '<span class="chip">' + (cor ? '<span class="bola" style="background:' + esc(cor) + '"></span>' : '') + esc(APP.cfg.NOME_ENCONTRO || 'EJC') + ' ' + esc(j.ANO_ENCONTRISTA) + '</span>' : '') +
+    (j.STATUS === 'INATIVO' ? '<span class="chip inativo">Inativo</span>' : '') + '</span></a>';
+}
+
+function carregarFoto(id, pronto) {
+  if (APP.fotos[id]) return pronto(APP.fotos[id]);
+  api('jovemFoto', { id: id }).then(r => { if (r.foto) { APP.fotos[id] = r.foto; pronto(r.foto); } }).catch(() => {});
+}
+
+function exportarCSV() {
+  const lista = jovensFiltrados();
+  const cols = ['ID_JOVEM', 'NOME_COMPLETO', 'APELIDO', 'DATA_NASC', 'SEXO', 'TELEFONE', 'EMAIL', 'BAIRRO', 'PAROQUIA_ORIGEM', 'AREA_PASTORAL', 'ANO_ENCONTRISTA', 'CIRCULO_ENCONTRISTA', 'DONS', 'STATUS'];
+  const linhas = [cols.join(';')].concat(lista.map(j => cols.map(c => '"' + String(j[c] || '').replace(/"/g, '""') + '"').join(';')));
+  const blob = new Blob(['﻿' + linhas.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'jovens-' + APP.slug + '-' + hoje() + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  toast(lista.length + ' jovens exportados.');
+}
+
+/* =====================================================================
+   JOVENS · FICHA
+   ===================================================================== */
+async function vistaFicha(v, id) {
+  const novo = id === 'novo';
+  const editar = pode('jovens.editar');
+  if (novo && !editar) { location.hash = '#/jovens'; return; }
+  carregando(v);
+  let d = { jovem: { STATUS: 'ATIVO' }, contatos: [], historico: [] };
+  if (!novo) { try { d = await api('jovemObter', { id: id }); } catch (e) { return falha(v, e); } }
+  const j = d.jovem;
+  const dis = editar ? '' : ' disabled';
+  const dons = String(j.DONS || '').split(';').map(s => s.trim()).filter(Boolean);
+  const anoAtual = new Date().getFullYear();
+  let anos = ''; for (let a = anoAtual; a >= anoAtual - 25; a--) anos += '<option' + (String(a) === String(j.ANO_ENCONTRISTA) ? ' selected' : '') + '>' + a + '</option>';
+  const campo = (nome, rot, cls, extra) => '<div class="campo ' + (cls || '') + '"><label for="j_' + nome + '">' + rot + '</label><input class="inp" id="j_' + nome + '" data-c="' + nome + '" value="' + esc(j[nome]) + '"' + (extra || '') + dis + '></div>';
+  const sel = (nome, rot, lista, cls) => '<div class="campo ' + (cls || '') + '"><label for="j_' + nome + '">' + rot + '</label><select class="inp" id="j_' + nome + '" data-c="' + nome + '"' + dis + '>' + opcoes(lista, j[nome]) + '</select></div>';
+
+  v.innerHTML =
+    '<div class="cab"><div><a class="btn btn-fantasma" href="#/jovens" style="margin:-8px 0 6px -12px">' + ic('voltar') + 'Jovens</a><h1>' + (novo ? 'Novo jovem' : esc(j.NOME_COMPLETO)) + '</h1>' + (novo ? '<p>Preencha o que souber; dá para completar depois.</p>' : '<p>' + esc(j.ID_JOVEM) + (j.CRIADO_EM ? ' · cadastrado em ' + dataBR(j.CRIADO_EM) : '') + '</p>') + '</div>' +
+      (!novo && editar ? '<div class="acoes"><button class="btn ' + (j.STATUS === 'INATIVO' ? 'btn-sec' : 'btn-perigo') + '" id="bStatus">' + (j.STATUS === 'INATIVO' ? 'Reativar' : 'Marcar como inativo') + '</button></div>' : '') +
+    '</div>' +
+    '<form id="fFicha" class="pilha" novalidate>' +
+      '<div class="card card-pad"><h2>Dados pessoais</h2><div class="ficha-topo" style="margin-bottom:16px"><div class="foto-g" id="fotoG">' + esc(iniciais(j.NOME_COMPLETO || '?')) + '</div>' +
+        (editar ? '<div class="foto-acoes"><button type="button" class="btn btn-sec" id="bFoto">' + ic('camera') + (j.TEM_FOTO ? 'Trocar foto' : 'Adicionar foto') + '</button><span class="ajuda" style="font-size:12px;color:var(--ink3)">Foto quadrada, ajustável.' + (novo ? ' Salve o cadastro antes.' : '') + '</span><input type="file" id="arqFoto" accept="image/*" class="oculto"></div>' : '') +
+        '</div><div class="grade">' +
+        campo('NOME_COMPLETO', 'Nome completo *', 'c8', ' autocomplete="off" required') + campo('APELIDO', 'Como gosta de ser chamado', 'c4') +
+        '<div class="campo c4"><label for="j_DATA_NASC">Nascimento</label><input class="inp" type="date" id="j_DATA_NASC" data-c="DATA_NASC" value="' + esc(j.DATA_NASC) + '"' + dis + '><span class="ajuda" id="idadeTxt"></span></div>' +
+        sel('SEXO', 'Sexo', 'SEXO', 'c4') + sel('ESTADO_CIVIL', 'Estado civil', 'ESTADO_CIVIL', 'c4') +
+      '</div></div>' +
+
+      '<div class="card card-pad"><h2>Contato</h2><div class="grade">' +
+        campo('TELEFONE', 'WhatsApp', 'c4', ' inputmode="tel" placeholder="(87) 99999-9999"').replace('value="' + esc(j.TELEFONE) + '"', 'value="' + esc(fone(j.TELEFONE)) + '"') + campo('EMAIL', 'E-mail', 'c4', ' type="email" inputmode="email"') + campo('INSTAGRAM', 'Instagram', 'c4', ' placeholder="@usuario"') +
+      '</div></div>' +
+
+      '<div class="card card-pad"><h2>Endereço</h2><div class="grade">' +
+        '<div class="campo c3"><label for="j_CEP">CEP</label><input class="inp" id="j_CEP" data-c="CEP" inputmode="numeric" maxlength="9" value="' + esc(j.CEP) + '"' + dis + '><span class="ajuda" id="cepTxt">Preenche o endereço sozinho</span></div>' +
+        campo('ENDERECO', 'Rua', 'c6') + campo('NUMERO', 'Número', 'c3') + campo('BAIRRO', 'Bairro', 'c5') + campo('CIDADE', 'Cidade', 'c5') + campo('UF', 'UF', 'c2', ' maxlength="2"') +
+      '</div></div>' +
+
+      '<div class="card card-pad"><h2>Vida na Igreja</h2><div class="grade">' +
+        campo('PAROQUIA_ORIGEM', 'Paróquia que frequenta', 'c6') + sel('AREA_PASTORAL', 'Área pastoral', 'AREA_PASTORAL', 'c6') +
+        '<div class="campo c4"><label for="j_BATIZADO">Batizado(a)</label><select class="inp" id="j_BATIZADO" data-c="BATIZADO"' + dis + '><option value=""></option><option' + (j.BATIZADO === 'Sim' ? ' selected' : '') + '>Sim</option><option' + (j.BATIZADO === 'Não' ? ' selected' : '') + '>Não</option></select></div>' +
+        '<div class="campo c4"><label for="j_ANO_ENCONTRISTA">Ano em que fez o ' + esc(APP.cfg.NOME_ENCONTRO || 'encontro') + '</label><select class="inp" id="j_ANO_ENCONTRISTA" data-c="ANO_ENCONTRISTA"' + dis + '><option value="">Ainda não fez</option>' + anos + '</select></div>' +
+        sel('CIRCULO_ENCONTRISTA', 'Círculo', 'CIRCULO', 'c4') +
+      '</div></div>' +
+
+      '<div class="card card-pad"><h2>Estudo, trabalho e disponibilidade</h2><div class="grade">' +
+        '<div class="campo c6"><label for="j_ESTUDO_TRABALHO">Estuda ou trabalha? Dias e turnos</label><textarea class="inp" id="j_ESTUDO_TRABALHO" data-c="ESTUDO_TRABALHO" placeholder="Ex.: faculdade à noite de segunda a sexta; trabalha sábado pela manhã"' + dis + '>' + esc(j.ESTUDO_TRABALHO) + '</textarea></div>' +
+        '<div class="campo c6"><label for="j_DISPONIBILIDADE">Disponibilidade para missões e encontros</label><textarea class="inp" id="j_DISPONIBILIDADE" data-c="DISPONIBILIDADE" placeholder="Ex.: livre nas noites de terça e quinta e nos fins de semana"' + dis + '>' + esc(j.DISPONIBILIDADE) + '</textarea></div>' +
+        '<div class="campo"><span class="rotulo">Dons e habilidades</span><div class="dons" id="dons">' + itensLista('DOM').map(i => '<button type="button" class="dom' + (dons.indexOf(i.VALOR) >= 0 ? ' on' : '') + '"' + dis + '>' + esc(i.VALOR) + '</button>').join('') +
+          dons.filter(x => !itensLista('DOM').some(i => i.VALOR === x)).map(x => '<button type="button" class="dom on"' + dis + '>' + esc(x) + '</button>').join('') + '</div></div>' +
+      '</div></div>' +
+
+      '<div class="card card-pad"><h2>Família e contatos de emergência</h2><div class="pilha" id="contatos" style="gap:10px"></div>' +
+        (editar ? '<button type="button" class="btn btn-sec" id="bAddContato" style="margin-top:12px">' + ic('mais') + 'Adicionar contato</button>' : '') + '</div>' +
+
+      '<div class="card card-pad"><h2>Observações</h2><textarea class="inp" id="j_OBS" data-c="OBS"' + dis + '>' + esc(j.OBS) + '</textarea>' +
+        '<label class="check" style="margin-top:14px"><input type="checkbox" id="consent"' + (j.CONSENTIMENTO_EM ? ' checked' : '') + dis + '><span>O jovem (ou responsável, se menor de idade) autorizou a paróquia a guardar estes dados para a pastoral.' + (j.CONSENTIMENTO_EM ? ' <small style="color:var(--ink3)">Registrado em ' + dataBR(j.CONSENTIMENTO_EM) + '.</small>' : '') + '</span></label></div>' +
+
+      (!novo ? '<div class="card card-pad"><h2>Histórico</h2>' + (d.historico.length ? '<ul class="linha-tempo">' + d.historico.map(h => '<li><span class="pt"></span><span>' + esc(h.texto) + '<small>' + esc(/^\d{4}-\d{2}-\d{2}/.test(h.data) ? dataBR(h.data) : h.data) + '</small></span></li>').join('') + '</ul>' : '<div class="vazio">Sem registros.</div>') +
+        '<p style="font-size:13px;color:var(--ink3);margin:10px 0 0">Equipes, missões, festas e eventos aparecem aqui quando esses módulos estiverem ativos.</p></div>' : '') +
+
+      (editar ? '<div class="barra-salvar"><a class="btn btn-sec" href="#/jovens">Cancelar</a><button class="btn btn-pri" id="bSalvar">Salvar</button></div>' : '') +
+    '</form>';
+
+  // foto atual
+  if (j.TEM_FOTO) carregarFoto(j.ID_JOVEM, img => { const f = $('#fotoG'); if (f) f.innerHTML = '<img src="' + img + '" alt="">'; });
+  // idade
+  const mostrarIdade = () => { const i = idade($('#j_DATA_NASC').value); $('#idadeTxt').textContent = i !== null ? i + ' anos' : ''; };
+  $('#j_DATA_NASC').addEventListener('change', mostrarIdade); mostrarIdade();
+  // contatos
+  const boxC = $('#contatos');
+  const addContato = c => {
+    c = c || {};
+    const el = document.createElement('div');
+    el.className = 'contato-l'; el.dataset.id = c.ID_CONTATO || '';
+    el.innerHTML = '<div class="campo"><label>Tipo</label><select class="inp" data-k="TIPO"' + dis + '>' + opcoes('TIPO_CONTATO', c.TIPO || 'Mãe', false) + '</select></div>' +
+      '<div class="campo"><label>Nome</label><input class="inp" data-k="NOME" value="' + esc(c.NOME) + '"' + dis + '></div>' +
+      '<div class="campo"><label>Telefone</label><input class="inp" data-k="TELEFONE" inputmode="tel" value="' + esc(fone(c.TELEFONE)) + '"' + dis + '></div>' +
+      '<div class="campo"><label>Detalhe</label><input class="inp" data-k="DETALHE" placeholder="Ex.: idade, onde estuda" value="' + esc(c.DETALHE) + '"' + dis + '></div>' +
+      (editar ? '<button type="button" class="btn btn-fantasma btn-ic" aria-label="Remover contato">' + ic('lixo') + '</button>' : '');
+    if (editar) el.querySelector('button').addEventListener('click', () => el.remove());
+    boxC.appendChild(el);
+  };
+  d.contatos.forEach(addContato);
+  if (!d.contatos.length && !editar) boxC.innerHTML = '<div class="vazio">Nenhum contato.</div>';
+  if (!editar) return;
+
+  $('#bAddContato').addEventListener('click', () => addContato());
+  // dons
+  $('#dons').addEventListener('click', e => { const b = e.target.closest('.dom'); if (b) b.classList.toggle('on'); });
+  // telefone com máscara
+  $('#fFicha').addEventListener('blur', e => { if (e.target.matches('#j_TELEFONE,[data-k=TELEFONE]')) e.target.value = fone(e.target.value); }, true);
+  // CEP
+  $('#j_CEP').addEventListener('input', async e => {
+    const cep = e.target.value.replace(/\D/g, '');
+    if (cep.length !== 8) return;
+    $('#cepTxt').textContent = 'Buscando...';
+    try {
+      const r = await (await fetch('https://viacep.com.br/ws/' + cep + '/json/')).json();
+      if (r.erro) { $('#cepTxt').textContent = 'CEP não encontrado'; return; }
+      $('#j_ENDERECO').value = r.logradouro || $('#j_ENDERECO').value;
+      $('#j_BAIRRO').value = r.bairro || $('#j_BAIRRO').value;
+      $('#j_CIDADE').value = r.localidade || ''; $('#j_UF').value = r.uf || '';
+      $('#cepTxt').textContent = 'Endereço encontrado'; $('#j_NUMERO').focus();
+    } catch (err) { $('#cepTxt').textContent = 'Não consegui buscar o CEP'; }
+  });
+  // foto
+  $('#bFoto').addEventListener('click', () => { if (novo) { toast('Salve o cadastro antes de adicionar a foto.', true); return; } $('#arqFoto').click(); });
+  $('#arqFoto').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) modalCortarFoto(f, j.ID_JOVEM); });
+  // status
+  if ($('#bStatus')) $('#bStatus').addEventListener('click', async () => {
+    const novoStatus = j.STATUS === 'INATIVO' ? 'ATIVO' : 'INATIVO';
+    if (novoStatus === 'INATIVO' && !(await confirmar('Marcar como inativo?', 'O cadastro continua guardado e pode ser reativado a qualquer momento.', 'Marcar como inativo'))) return;
+    try { await api('jovemStatus', { id: j.ID_JOVEM, status: novoStatus }); toast(novoStatus === 'INATIVO' ? 'Marcado como inativo.' : 'Reativado.'); rotear(); }
+    catch (err) { toast(err.message, true); }
+  });
+  // salvar
+  $('#fFicha').addEventListener('submit', async e => {
+    e.preventDefault();
+    const dados = { ID_JOVEM: j.ID_JOVEM || '' };
+    $$('[data-c]', v).forEach(el => dados[el.dataset.c] = el.value);
+    dados.DONS = $$('#dons .dom.on').map(b => b.textContent).join('; ');
+    dados.STATUS = j.STATUS || 'ATIVO';
+    dados.CONSENTIMENTO_EM = $('#consent').checked ? (j.CONSENTIMENTO_EM || hoje()) : '';
+    if (dados.NOME_COMPLETO.trim().length < 3) { toast('Informe o nome completo.', true); $('#j_NOME_COMPLETO').focus(); return; }
+    const contatos = $$('.contato-l', boxC).map(el => { const c = { ID_CONTATO: el.dataset.id }; $$('[data-k]', el).forEach(i => c[i.dataset.k] = i.value); return c; });
+    await salvarJovem(dados, contatos, false);
+  });
+}
+
+async function salvarJovem(dados, contatos, confirmarDuplicado) {
+  const b = $('#bSalvar'); b.disabled = true; b.textContent = 'Salvando...';
+  try {
+    const r = await api('jovemSalvar', { jovem: dados, contatos: contatos, confirmarDuplicado: confirmarDuplicado });
+    if (r.duplicado) {
+      b.disabled = false; b.textContent = 'Salvar';
+      const ex = r.existente;
+      const ok = await confirmar('Já existe um cadastro parecido', esc(ex.NOME_COMPLETO) + (ex.DATA_NASC ? ', nascido(a) em ' + dataBR(ex.DATA_NASC) : '') + ' (' + esc(ex.ID_JOVEM) + '). É outra pessoa com o mesmo nome?', 'Sim, cadastrar mesmo assim', 'Abrir o existente');
+      if (ok) return salvarJovem(dados, contatos, true);
+      if (ok === false) location.hash = '#/jovem/' + encodeURIComponent(ex.ID_JOVEM);
+      return;
+    }
+    toast(dados.ID_JOVEM ? 'Alterações salvas.' : 'Jovem cadastrado.');
+    APP.jovens = null;
+    if (!dados.ID_JOVEM) location.hash = '#/jovem/' + encodeURIComponent(r.id); else rotear();
+  } catch (e) {
+    toast(e.message, true); b.disabled = false; b.textContent = 'Salvar';
+  }
+}
+
+/* ---------- recorte da foto ---------- */
+function modalCortarFoto(arquivo, idJovem) {
+  const url = URL.createObjectURL(arquivo);
+  const img = new Image();
+  img.onload = () => {
+    const m = abrirModal('Ajustar foto', '<div class="cortador"><canvas id="cv" width="560" height="560"></canvas><input type="range" id="zoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><span style="font-size:13px;color:var(--ink2)">Arraste para posicionar e use a barra para aproximar.</span></div>',
+      '<button class="btn btn-sec" data-fechar>Cancelar</button><button class="btn btn-pri" id="bUsarFoto">Usar esta foto</button>');
+    const cv = $('#cv', m), ctx = cv.getContext('2d'), S = 560;
+    const base = Math.max(S / img.width, S / img.height);
+    let zoom = 1, ox = 0, oy = 0;
+    const limitar = () => { const w = img.width * base * zoom, h = img.height * base * zoom; ox = Math.min(0, Math.max(S - w, ox)); oy = Math.min(0, Math.max(S - h, oy)); };
+    const centro = () => { ox = (S - img.width * base * zoom) / 2; oy = (S - img.height * base * zoom) / 2; };
+    const desenhar = () => { limitar(); ctx.fillStyle = '#e5e7eb'; ctx.fillRect(0, 0, S, S); ctx.drawImage(img, ox, oy, img.width * base * zoom, img.height * base * zoom); };
+    centro(); desenhar();
+    $('#zoom', m).addEventListener('input', e => { const cx = (S / 2 - ox) / zoom, cy = (S / 2 - oy) / zoom; zoom = +e.target.value; ox = S / 2 - cx * zoom; oy = S / 2 - cy * zoom; desenhar(); });
+    let arr = null;
+    cv.addEventListener('pointerdown', e => { arr = { x: e.clientX, y: e.clientY, ox: ox, oy: oy }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (!arr) return; const k = S / cv.getBoundingClientRect().width; ox = arr.ox + (e.clientX - arr.x) * k; oy = arr.oy + (e.clientY - arr.y) * k; desenhar(); });
+    cv.addEventListener('pointerup', () => { arr = null; });
+    $('#bUsarFoto', m).addEventListener('click', async () => {
+      const out = document.createElement('canvas'); out.width = out.height = 480;
+      out.getContext('2d').drawImage(cv, 0, 0, S, S, 0, 0, 480, 480);
+      const dataUrl = out.toDataURL('image/jpeg', 0.82);
+      const b = $('#bUsarFoto', m); b.disabled = true; b.textContent = 'Enviando...';
+      try {
+        await api('jovemFotoEnviar', { id: idJovem, foto: dataUrl });
+        APP.fotos[idJovem] = dataUrl;
+        const f = $('#fotoG'); if (f) f.innerHTML = '<img src="' + dataUrl + '" alt="">';
+        fecharModal(); toast('Foto atualizada.');
+      } catch (e) { toast(e.message, true); b.disabled = false; b.textContent = 'Usar esta foto'; }
+    });
+    URL.revokeObjectURL(url);
+  };
+  img.onerror = () => toast('Não consegui abrir essa imagem.', true);
+  img.src = url;
+}
+
+/* =====================================================================
+   EDIÇÕES
+   ===================================================================== */
+async function vistaEdicoes(v) {
+  carregando(v);
+  let lista;
+  try { lista = await api('edicoesListar'); } catch (e) { return falha(v, e); }
+  const ed = pode('edicoes.editar');
+  const nomeEnc = APP.cfg.NOME_ENCONTRO || 'EJC';
+  v.innerHTML = '<div class="cab"><div><h1>Edições</h1><p>Cada ' + esc(nomeEnc) + ' é uma edição. Os dados de cada uma ficam guardados para consulta.</p></div>' +
+    (ed ? '<div class="acoes"><button class="btn btn-pri" id="bNovaEd">' + ic('mais') + 'Nova edição</button></div>' : '') + '</div>' +
+    (lista.length ? '<div class="edicoes">' + lista.map(e =>
+      '<div class="card ed-card' + (e.ATUAL ? ' atual' : '') + '"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="num">' + esc(e.NUMERO) + 'º ' + esc(nomeEnc) + ' · ' + esc(e.ID_EDICAO) + '</span>' +
+        (e.ATUAL ? '<span class="chip escuro">Edição atual</span>' : '') + '</div>' +
+        '<h3>' + esc(e.TEMA || 'Sem tema definido') + '</h3>' +
+        '<div class="meta">' + (e.DATA_INICIO ? '<span>' + dataBR(e.DATA_INICIO) + (e.DATA_FIM ? ' a ' + dataBR(e.DATA_FIM) : '') + '</span>' : '') + (e.LOCAL ? '<span>' + esc(e.LOCAL) + '</span>' : '') + '</div>' +
+        '<div><span class="chip' + (e.STATUS === 'ENCERRADA' ? ' inativo' : e.STATUS === 'EM_ANDAMENTO' ? ' destaque' : ' ok') + '">' + esc(STATUS_ED[e.STATUS] || e.STATUS) + '</span></div>' +
+        (ed ? '<div class="rod"><button class="btn btn-sec" data-ed="' + esc(e.ID_EDICAO) + '">Editar</button>' + (!e.ATUAL ? '<button class="btn btn-fantasma" data-atual="' + esc(e.ID_EDICAO) + '">Definir como atual</button>' : '') + '</div>' : '') +
+      '</div>').join('') + '</div>'
+      : '<div class="card card-pad vazio">Nenhuma edição cadastrada.' + (ed ? '<br><br>Cadastre o encontro deste ano para começar.' : '') + '</div>');
+  if (!ed) return;
+  $('#bNovaEd').addEventListener('click', () => modalEdicao(null, lista));
+  $$('[data-ed]', v).forEach(b => b.addEventListener('click', () => modalEdicao(lista.find(x => x.ID_EDICAO === b.dataset.ed), lista)));
+  $$('[data-atual]', v).forEach(b => b.addEventListener('click', async () => {
+    if (!(await confirmar('Definir como edição atual?', 'As telas de inscrição e equipes passam a trabalhar com a edição ' + esc(b.dataset.atual) + '.', 'Definir'))) return;
+    try { await api('edicaoDefinirAtual', { id: b.dataset.atual }); APP.cfg.EDICAO_ATUAL = b.dataset.atual; atualizarTopo(); toast('Edição atual alterada.'); rotear(); }
+    catch (e) { toast(e.message, true); }
+  }));
+}
+
+function textoTopo() { return APP.cfg.EDICAO_ATUAL ? 'Edição atual: ' + APP.cfg.EDICAO_ATUAL : (APP.cfg.CIDADE_UF || APP.cfg.NOME_ENCONTRO || ''); }
+function atualizarTopo() { const t = $('#topoEd'); if (t) t.textContent = textoTopo(); }
+
+function modalEdicao(e, lista) {
+  const novo = !e; e = e || {};
+  const sugestao = novo ? String((Math.max(0, ...lista.map(x => +x.NUMERO || 0)) + 1) || '') : e.NUMERO;
+  const m = abrirModal(novo ? 'Nova edição' : 'Editar edição',
+    '<form id="fEd" class="grade">' +
+      '<div class="campo c4"><label for="eNum">Número</label><input class="inp" id="eNum" inputmode="numeric" value="' + esc(sugestao) + '"' + (novo ? '' : ' readonly') + '></div>' +
+      '<div class="campo c8"><label for="eTema">Tema</label><input class="inp" id="eTema" value="' + esc(e.TEMA) + '"></div>' +
+      '<div class="campo c6"><label for="eIni">Início</label><input class="inp" type="date" id="eIni" value="' + esc(e.DATA_INICIO) + '"></div>' +
+      '<div class="campo c6"><label for="eFim">Fim</label><input class="inp" type="date" id="eFim" value="' + esc(e.DATA_FIM) + '"></div>' +
+      '<div class="campo"><label for="eLocal">Local</label><input class="inp" id="eLocal" value="' + esc(e.LOCAL) + '"></div>' +
+      '<div class="campo"><label for="eStatus">Situação</label><select class="inp" id="eStatus">' + Object.keys(STATUS_ED).map(k => '<option value="' + k + '"' + (k === (e.STATUS || 'PLANEJAMENTO') ? ' selected' : '') + '>' + STATUS_ED[k] + '</option>').join('') + '</select></div>' +
+    '</form>',
+    '<button class="btn btn-sec" data-fechar>Cancelar</button><button class="btn btn-pri" id="bSalvarEd">Salvar</button>');
+  $('#bSalvarEd', m).addEventListener('click', async () => {
+    const b = $('#bSalvarEd', m); b.disabled = true;
+    try {
+      await api('edicaoSalvar', { edicao: { ID_EDICAO: e.ID_EDICAO || '', NUMERO: $('#eNum', m).value, TEMA: $('#eTema', m).value, DATA_INICIO: $('#eIni', m).value, DATA_FIM: $('#eFim', m).value, LOCAL: $('#eLocal', m).value, STATUS: $('#eStatus', m).value } });
+      if (novo && !APP.cfg.EDICAO_ATUAL) { try { const c = await api('config'); APP.cfg.EDICAO_ATUAL = c.EDICAO_ATUAL; atualizarTopo(); } catch (x) { /* segue */ } }
+      fecharModal(); toast('Edição salva.'); rotear();
+    } catch (err) { toast(err.message, true); b.disabled = false; }
+  });
+}
+
+/* =====================================================================
+   CONFIGURAÇÕES
+   ===================================================================== */
+function vistaConfig(v, aba) {
+  const abas = [];
+  if (pode('config.editar')) abas.push(['identidade', 'Identidade']);
+  if (pode('listas.editar')) abas.push(['listas', 'Listas']);
+  if (pode('usuarios.editar')) abas.push(['usuarios', 'Usuários']);
+  if (pode('log.ler')) abas.push(['registro', 'Registro de alterações']);
+  if (!abas.length) { location.hash = '#/painel'; return; }
+  if (!abas.some(a => a[0] === aba)) aba = abas[0][0];
+  v.innerHTML = '<div class="cab"><div><h1>Configurações</h1><p>Ajustes da paróquia. Nada aqui exige mexer no código.</p></div></div>' +
+    '<nav class="abas">' + abas.map(a => '<a href="#/config/' + a[0] + '"' + (a[0] === aba ? ' class="ativo"' : '') + '>' + a[1] + '</a>').join('') + '</nav><div id="cfgCorpo"></div>';
+  const corpo = $('#cfgCorpo');
+  if (aba === 'identidade') return cfgIdentidade(corpo);
+  if (aba === 'listas') return cfgListas(corpo);
+  if (aba === 'usuarios') return cfgUsuarios(corpo);
+  if (aba === 'registro') return cfgRegistro(corpo);
+}
+
+async function cfgIdentidade(box) {
+  carregando(box);
+  let linhas;
+  try { linhas = await api('configObter'); } catch (e) { return falha(box, e); }
+  const c = {}; linhas.forEach(l => c[l.CHAVE] = l.VALOR);
+  const f = (k, rot, cls, extra, ajuda) => '<div class="campo ' + (cls || '') + '"><label for="k_' + k + '">' + rot + '</label><input class="inp" id="k_' + k + '" data-k="' + k + '" value="' + esc(c[k]) + '"' + (extra || '') + '>' + (ajuda ? '<span class="ajuda">' + ajuda + '</span>' : '') + '</div>';
+  const mods = String(c.MODULOS_ATIVOS || '').split(',').filter(Boolean);
+  box.innerHTML = '<form id="fCfg" class="pilha">' +
+    '<div class="card card-pad"><h2>Paróquia</h2><div class="ficha-topo" style="margin-bottom:16px"><div id="logoPrev">' + logoHtml(96) + '</div><div class="foto-acoes"><button type="button" class="btn btn-sec" id="bLogo">' + ic('camera') + 'Enviar brasão</button><span style="font-size:12px;color:var(--ink3)">PNG com fundo transparente fica melhor.</span><input type="file" id="arqLogo" accept="image/png,image/jpeg,image/webp" class="oculto"></div></div>' +
+      '<div class="grade">' + f('NOME_PAROQUIA', 'Nome da paróquia', 'c8') + f('NOME_CURTO', 'Nome curto', 'c4', '', 'Aparece no cabeçalho') +
+      f('CIDADE_UF', 'Cidade', 'c6', ' placeholder="Serra Talhada – PE"') + f('NOME_ENCONTRO', 'Nome do encontro', 'c3', ' placeholder="EJC"') + f('SLUG', 'Identificador do link', 'c3', '', '?p=' + esc(c.SLUG)) + '</div></div>' +
+    '<div class="card card-pad"><h2>Cores</h2><div class="grade"><div class="campo c6"><span class="rotulo">Cor principal</span><div class="cores"><input type="color" id="corP" value="' + esc(c.COR_PRIMARIA || '#14213d') + '"><input class="inp" data-k="COR_PRIMARIA" id="k_COR_PRIMARIA" value="' + esc(c.COR_PRIMARIA) + '" maxlength="7"></div></div>' +
+      '<div class="campo c6"><span class="rotulo">Cor de destaque</span><div class="cores"><input type="color" id="corS" value="' + esc(c.COR_SECUNDARIA || '#b3261e') + '"><input class="inp" data-k="COR_SECUNDARIA" id="k_COR_SECUNDARIA" value="' + esc(c.COR_SECUNDARIA) + '" maxlength="7"></div></div>' +
+      '<div class="campo"><span class="rotulo">Prévia</span><div class="previa" id="previa"><div class="pt">' + esc(c.NOME_CURTO) + '</div><div class="pc"><span class="pb">Botão</span><span style="font-size:13px;color:var(--ink2)">Assim ficam o cabeçalho e os botões.</span></div></div></div></div></div>' +
+    '<div class="card card-pad"><h2>Contatos e Pix</h2><div class="grade">' + f('WHATSAPP_CONTATO', 'WhatsApp da coordenação', 'c6', ' inputmode="tel"') + f('EMAIL_CONTATO', 'E-mail da coordenação', 'c6', ' type="email"') +
+      f('PIX_CHAVE', 'Chave Pix', 'c6') + f('PIX_NOME', 'Nome do recebedor do Pix', 'c6') + '</div></div>' +
+    '<div class="card card-pad"><h2>Regras do encontro</h2><div class="grade">' + f('IDADE_MIN', 'Idade mínima', 'c4', ' inputmode="numeric"') + f('IDADE_MAX', 'Idade máxima', 'c4', ' inputmode="numeric"') + f('DATA_CORTE_IDADE', 'Idade conferida em', 'c4', ' type="date"') + '</div></div>' +
+    '<div class="card card-pad"><h2>Módulos <small>liberados conforme o plano contratado</small></h2><div class="mods">' + Object.keys(MODULOS).map(k => '<label class="mod"><input type="checkbox" data-mod="' + k + '"' + (mods.indexOf(k) >= 0 ? ' checked' : '') + '><span><b>' + MODULOS[k][0] + '</b><span>' + MODULOS[k][1] + '</span></span></label>').join('') + '</div>' +
+      '<div class="grade" style="margin-top:14px">' + f('CHAVE_LICENCA', 'Chave de licença', 'c6') + '</div></div>' +
+    '<div class="barra-salvar"><button class="btn btn-pri" id="bSalvarCfg">Salvar configurações</button></div></form>';
+
+  const prev = () => { const p = $('#previa'); p.style.setProperty('--pv-pri', $('#k_COR_PRIMARIA').value); p.style.setProperty('--pv-sec', $('#k_COR_SECUNDARIA').value); };
+  [['#corP', '#k_COR_PRIMARIA'], ['#corS', '#k_COR_SECUNDARIA']].forEach(par => {
+    $(par[0]).addEventListener('input', e => { $(par[1]).value = e.target.value; prev(); });
+    $(par[1]).addEventListener('input', e => { if (/^#[0-9a-f]{6}$/i.test(e.target.value)) { $(par[0]).value = e.target.value; prev(); } });
+  });
+  prev();
+  $('#bLogo').addEventListener('click', () => $('#arqLogo').click());
+  $('#arqLogo').addEventListener('change', e => { const a = e.target.files[0]; e.target.value = ''; if (a) enviarLogo(a); });
+  $('#fCfg').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const valores = {};
+    $$('[data-k]', box).forEach(i => valores[i.dataset.k] = i.value);
+    valores.MODULOS_ATIVOS = $$('[data-mod]:checked', box).map(i => i.dataset.mod).join(',');
+    const b = $('#bSalvarCfg'); b.disabled = true; b.textContent = 'Salvando...';
+    try {
+      await api('configSalvar', { valores: valores });
+      const cfg = await api('config'); aplicarIdentidade(cfg); guardar('ejc_cfg_' + APP.slug, JSON.stringify(cfg));
+      montarCasca(); rotear(); toast('Configurações salvas.');
+    } catch (e) { toast(e.message, true); b.disabled = false; b.textContent = 'Salvar configurações'; }
+  });
+}
+
+function enviarLogo(arquivo) {
+  const img = new Image(); const url = URL.createObjectURL(arquivo);
+  img.onload = async () => {
+    const max = 400, k = Math.min(1, max / Math.max(img.width, img.height));
+    const cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(url);
+    let dataUrl = cv.toDataURL('image/png');
+    if (dataUrl.length > 700000) dataUrl = cv.toDataURL('image/jpeg', 0.85);
+    try {
+      const r = await api('logoEnviar', { logo: dataUrl });
+      APP.cfg.LOGO = r.logo; guardar('ejc_cfg_' + APP.slug, JSON.stringify(APP.cfg));
+      $('#logoPrev').innerHTML = logoHtml(96);
+      const topoLogo = $('.topo .logo'); if (topoLogo) topoLogo.outerHTML = logoHtml(38);
+      toast('Brasão atualizado.');
+    } catch (e) { toast(e.message, true); }
+  };
+  img.src = url;
+}
+
+async function cfgListas(box) {
+  carregando(box);
+  try { APP.listas = await api('listasObter'); } catch (e) { return falha(box, e); }
+  let atual = Object.keys(APP.listas)[0] || 'EQUIPE';
+  const desenhar = () => {
+    const nomes = Object.keys(NOMES_LISTAS).filter(k => APP.listas[k]).concat(Object.keys(APP.listas).filter(k => !NOMES_LISTAS[k]));
+    const itens = APP.listas[atual] || [];
+    const comCor = atual === 'CIRCULO' || atual === 'EQUIPE';
+    box.innerHTML = '<div class="listas-wrap"><div class="card listas-menu">' + nomes.map(k => '<button type="button" data-l="' + esc(k) + '"' + (k === atual ? ' class="ativo"' : '') + '><span>' + esc(NOMES_LISTAS[k] || k) + '</span><span style="color:var(--ink3)">' + (APP.listas[k] || []).filter(i => i.ATIVO).length + '</span></button>').join('') + '</div>' +
+      '<div class="card card-pad"><h2>' + esc(NOMES_LISTAS[atual] || atual) + ' <small>itens desmarcados somem dos formulários, mas os cadastros antigos continuam</small></h2><div id="itensL">' +
+      itens.map(i => linhaItem(i, comCor)).join('') + '</div>' +
+      '<div style="display:flex;gap:8px;justify-content:space-between;margin-top:14px;flex-wrap:wrap"><button type="button" class="btn btn-sec" id="bAddItem">' + ic('mais') + 'Adicionar item</button><button type="button" class="btn btn-pri" id="bSalvarLista">Salvar lista</button></div></div></div>';
+    $$('[data-l]', box).forEach(b => b.addEventListener('click', () => { atual = b.dataset.l; desenhar(); }));
+    $('#bAddItem').addEventListener('click', () => { $('#itensL').insertAdjacentHTML('beforeend', linhaItem({ VALOR: '', ATIVO: true, COR: '' }, comCor)); $('#itensL').lastElementChild.querySelector('.inp').focus(); });
+    $('#itensL').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const linha = b.closest('.item-lista');
+      if (b.dataset.a === 'rm') linha.remove();
+      if (b.dataset.a === 'up' && linha.previousElementSibling) linha.parentNode.insertBefore(linha, linha.previousElementSibling);
+      if (b.dataset.a === 'dn' && linha.nextElementSibling) linha.parentNode.insertBefore(linha.nextElementSibling, linha);
+    });
+    $('#bSalvarLista').addEventListener('click', async () => {
+      const itensNovos = $$('.item-lista', box).map(l => ({ VALOR: l.querySelector('.inp').value, COR: l.querySelector('input[type=color]') ? l.querySelector('input[type=color]').value : '', ATIVO: l.querySelector('input[type=checkbox]').checked }));
+      const b = $('#bSalvarLista'); b.disabled = true;
+      try { APP.listas = await api('listaSalvar', { lista: atual, itens: itensNovos }); toast('Lista salva.'); desenhar(); }
+      catch (e) { toast(e.message, true); b.disabled = false; }
+    });
+  };
+  desenhar();
+}
+function linhaItem(i, comCor) {
+  return '<div class="item-lista"><input type="checkbox" title="Ativo"' + (i.ATIVO ? ' checked' : '') + ' style="width:18px;height:18px;accent-color:var(--pri)"><input class="inp" value="' + esc(i.VALOR) + '" placeholder="Nome do item">' +
+    (comCor ? '<input type="color" value="' + esc(i.COR || '#94a3b8') + '" title="Cor">' : '') +
+    '<button type="button" class="btn btn-fantasma btn-ic" data-a="up" aria-label="Subir">' + ic('cima') + '</button><button type="button" class="btn btn-fantasma btn-ic" data-a="dn" aria-label="Descer">' + ic('baixo') + '</button><button type="button" class="btn btn-fantasma btn-ic" data-a="rm" aria-label="Remover">' + ic('lixo') + '</button></div>';
+}
+
+async function cfgUsuarios(box) {
+  carregando(box);
+  let lista;
+  try { lista = await api('usuariosListar'); } catch (e) { return falha(box, e); }
+  box.innerHTML = '<div class="card"><div class="contagem"><span>' + lista.length + ' usuários</span><button class="btn btn-pri" id="bNovoU">' + ic('mais') + 'Novo usuário</button></div><div class="rolavel"><table class="tabela"><thead><tr><th>Nome</th><th>Login</th><th>Perfil</th><th>Último acesso</th><th></th></tr></thead><tbody>' +
+    lista.map(u => '<tr><td><b>' + esc(u.NOME) + '</b>' + (!u.ATIVO ? ' <span class="chip inativo">Inativo</span>' : '') + (u.TROCAR_SENHA ? ' <span class="chip destaque">Senha temporária</span>' : '') + '</td><td>' + esc(u.LOGIN) + '</td><td>' + esc((PERFIS[u.PERFIL] || [u.PERFIL])[0]) + '</td><td>' + esc(dataHoraBR(u.ULTIMO_ACESSO) || '—') + '</td><td style="text-align:right"><button class="btn btn-sec" data-u="' + esc(u.ID_USUARIO) + '">Editar</button></td></tr>').join('') +
+    '</tbody></table></div></div>';
+  $('#bNovoU').addEventListener('click', () => modalUsuario(null));
+  $$('[data-u]', box).forEach(b => b.addEventListener('click', () => modalUsuario(lista.find(x => x.ID_USUARIO === b.dataset.u))));
+}
+
+function modalUsuario(u) {
+  const novo = !u; u = u || { ATIVO: true, PERFIL: 'SECRETARIA' };
+  const m = abrirModal(novo ? 'Novo usuário' : 'Editar usuário',
+    '<div class="grade"><div class="campo"><label for="uNome">Nome</label><input class="inp" id="uNome" value="' + esc(u.NOME) + '"></div>' +
+    '<div class="campo"><label for="uLogin">Login</label><input class="inp" id="uLogin" autocapitalize="none" value="' + esc(u.LOGIN) + '" placeholder="ex.: maria.secretaria"></div>' +
+    '<div class="campo"><span class="rotulo">Perfil</span><div class="pilha" style="gap:8px">' + Object.keys(PERFIS).map(k => '<label class="mod"><input type="radio" name="perfil" value="' + k + '"' + (u.PERFIL === k ? ' checked' : '') + '><span><b>' + PERFIS[k][0] + '</b><span>' + PERFIS[k][1] + '</span></span></label>').join('') + '</div></div>' +
+    '<label class="check"><input type="checkbox" id="uAtivo"' + (u.ATIVO ? ' checked' : '') + '><span>Usuário ativo</span></label>' +
+    (!novo ? '<label class="check"><input type="checkbox" id="uReset"><span>Gerar uma senha temporária nova</span></label>' : '<p style="font-size:13px;color:var(--ink2);margin:0">Uma senha temporária será gerada. A pessoa troca no primeiro acesso.</p>') + '</div>',
+    '<button class="btn btn-sec" data-fechar>Cancelar</button><button class="btn btn-pri" id="bSalvarU">Salvar</button>');
+  $('#bSalvarU', m).addEventListener('click', async () => {
+    const perfil = ($('input[name=perfil]:checked', m) || {}).value;
+    const b = $('#bSalvarU', m); b.disabled = true;
+    try {
+      const r = await api('usuarioSalvar', { usuario: { ID_USUARIO: u.ID_USUARIO || '', NOME: $('#uNome', m).value, LOGIN: $('#uLogin', m).value, PERFIL: perfil, ATIVO: $('#uAtivo', m).checked, redefinirSenha: !novo && $('#uReset', m).checked } });
+      const loginFinal = $('#uLogin', m).value.trim().toLowerCase() || u.LOGIN;
+      fecharModal();
+      if (r.senhaTemporaria) mostrarSenha(loginFinal, r.senhaTemporaria); else toast('Usuário salvo.');
+      rotear();
+    } catch (e) { toast(e.message, true); b.disabled = false; }
+  });
+}
+
+function mostrarSenha(login, senha) {
+  const m = abrirModal('Senha temporária', '<p style="margin:0;color:var(--ink2)">Envie para a pessoa por um canal privado. Ela vai definir uma senha nova no primeiro acesso.</p><p style="margin:12px 0 0">Login: <b>' + esc(login) + '</b></p><div class="senha-box">' + esc(senha) + '</div>',
+    '<button class="btn btn-sec" id="bCopiar">Copiar</button><button class="btn btn-pri" data-fechar>Pronto</button>');
+  $('#bCopiar', m).addEventListener('click', () => { navigator.clipboard.writeText('Login: ' + login + '\nSenha temporária: ' + senha + '\n' + location.href.split('#')[0]).then(() => toast('Copiado.')); });
+}
+
+async function cfgRegistro(box) {
+  carregando(box);
+  let lista;
+  try { lista = await api('logListar'); } catch (e) { return falha(box, e); }
+  box.innerHTML = '<div class="card"><div class="contagem"><span>Últimas ' + lista.length + ' alterações</span></div><div class="rolavel"><table class="tabela"><thead><tr><th>Quando</th><th>Quem</th><th>O quê</th><th>Registro</th><th>Detalhe</th></tr></thead><tbody>' +
+    (lista.length ? lista.map(l => '<tr><td style="white-space:nowrap">' + esc(dataHoraBR(l.DATA_HORA)) + '</td><td>' + esc(l.USUARIO) + '</td><td>' + esc(l.ACAO) + '</td><td>' + esc(l.ID_REGISTRO) + '</td><td>' + esc(l.DETALHE) + '</td></tr>').join('') : '<tr><td colspan="5" class="vazio">Nada registrado ainda.</td></tr>') +
+    '</tbody></table></div></div>';
+}
+
+/* =====================================================================
+   SENHA
+   ===================================================================== */
+function modalTrocarSenha(obrigatorio) {
+  if ($('#fSenha')) return;
+  const m = abrirModal(obrigatorio ? 'Crie sua senha' : 'Alterar senha',
+    '<form id="fSenha" class="pilha">' + (obrigatorio ? '<p style="margin:0;color:var(--ink2)">Você entrou com uma senha temporária. Defina uma senha só sua para continuar.</p>' : '') +
+    '<div class="campo"><label for="sAtual">' + (obrigatorio ? 'Senha temporária' : 'Senha atual') + '</label><input class="inp" type="password" id="sAtual" autocomplete="current-password"></div>' +
+    '<div class="campo"><label for="sNova">Senha nova</label><input class="inp" type="password" id="sNova" autocomplete="new-password"><span class="ajuda">Pelo menos 8 caracteres.</span></div>' +
+    '<div class="campo"><label for="sNova2">Repita a senha nova</label><input class="inp" type="password" id="sNova2" autocomplete="new-password"></div>' +
+    '<p class="erro-msg" id="sErro"></p></form>',
+    (obrigatorio ? '<button class="btn btn-sec" id="bSairS">Sair</button>' : '<button class="btn btn-sec" data-fechar>Cancelar</button>') + '<button class="btn btn-pri" id="bSalvarS">Salvar senha</button>', obrigatorio);
+  if (obrigatorio) $('#bSairS', m).addEventListener('click', sair);
+  const salvar = async ev => {
+    if (ev) ev.preventDefault();
+    const nova = $('#sNova', m).value;
+    if (nova.length < 8) { $('#sErro', m).textContent = 'A senha nova precisa ter pelo menos 8 caracteres.'; return; }
+    if (nova !== $('#sNova2', m).value) { $('#sErro', m).textContent = 'As duas senhas não são iguais.'; return; }
+    const b = $('#bSalvarS', m); b.disabled = true;
+    try {
+      const r = await api('alterarSenha', { atual: $('#sAtual', m).value, nova: nova });
+      APP.usuario = r.usuario; fecharModal(); toast('Senha salva.');
+      if (obrigatorio) entrarNoApp();
+    } catch (e) { $('#sErro', m).textContent = e.message; b.disabled = false; }
+  };
+  $('#fSenha', m).addEventListener('submit', salvar);
+  $('#bSalvarS', m).addEventListener('click', salvar);
+  $('#sAtual', m).focus();
+}
+
+/* =====================================================================
+   MODAIS
+   ===================================================================== */
+function abrirModal(titulo, corpo, rodape, travado) {
+  fecharModal();
+  const f = document.createElement('div');
+  f.className = 'fundo'; f.id = 'fundoModal';
+  f.innerHTML = '<div class="modal" role="dialog" aria-modal="true"><div class="modal-cab"><h3>' + esc(titulo) + '</h3>' + (travado ? '' : '<button class="btn btn-fantasma btn-ic" data-fechar aria-label="Fechar">' + ic('fechar') + '</button>') + '</div><div class="modal-corpo">' + corpo + '</div>' + (rodape ? '<div class="modal-rod">' + rodape + '</div>' : '') + '</div>';
+  f.addEventListener('click', e => { if (!travado && (e.target === f || e.target.closest('[data-fechar]'))) fecharModal(); });
+  document.body.appendChild(f);
+  return f;
+}
+function fecharModal() { const f = $('#fundoModal'); if (f) { if (f._resolver) f._resolver(null); f.remove(); } }
+function confirmar(titulo, texto, sim, nao) {
+  return new Promise(res => {
+    const m = abrirModal(titulo, '<p style="margin:0;color:var(--ink2)">' + texto + '</p>', '<button class="btn btn-sec" id="cNao">' + esc(nao || 'Cancelar') + '</button><button class="btn btn-pri" id="cSim">' + esc(sim || 'Confirmar') + '</button>');
+    m._resolver = res;
+    $('#cSim', m).addEventListener('click', () => { m._resolver = null; m.remove(); res(true); });
+    $('#cNao', m).addEventListener('click', () => { m._resolver = null; m.remove(); res(nao ? false : null); });
+  });
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const f = $('#fundoModal'); if (f && f.querySelector('[data-fechar]')) fecharModal(); } });
+
+iniciar();
+</script>
+</body>
+</html>
